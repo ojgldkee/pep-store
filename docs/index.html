@@ -1,204 +1,201 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Axiom Research</title>
-    <meta name="description" content="Axiom Research. Family-owned research compounds. Connect a WooCommerce store to replace the sample catalog." />
-    <link rel="icon" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
-    <style>
-      :root { color-scheme: light; }
-      * { box-sizing: border-box; }
-      body { margin: 0; background: #f4f1ea; color: #1a1916; font-family: Outfit, system-ui, sans-serif; }
-      h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 560; letter-spacing: -0.02em; }
-      a { color: inherit; }
-      button, a { cursor: pointer; }
-      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-      .bar { background: #1a1916; color: #f4f1ea; text-align: center; padding: 10px 16px; font-size: 14px; }
-      header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e3dcd0; }
-      .mark { font-family: Fraunces, Georgia, serif; font-size: 22px; text-decoration: none; }
-      .mark small { display: block; font-family: Outfit, sans-serif; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #1a191680; }
-      nav { display: flex; gap: 16px; font-size: 14px; }
-      nav a { text-decoration: none; }
-      .hero { display: grid; gap: 28px; padding: 48px 0; }
-      @media (min-width: 900px) { .hero { grid-template-columns: 1.1fr 0.9fr; align-items: center; } }
-      .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.04; margin: 8px 0; }
-      .muted { color: #1a1916b3; }
-      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-      @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
-      .card { background: #fffdf8; border: 1px solid #e3dcd0; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-      .card img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #f4f1ea; }
-      .card div { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-      .kicker { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #1a191680; }
-      .btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #1a1916; color: #f4f1ea; text-decoration: none; font: inherit; }
-      .btn.line { background: #fffdf8; color: #1a1916; border: 1px solid #e3dcd0; }
-      .panel { border: 1px solid #e3dcd0; background: #fffdf8; border-radius: 24px; padding: 20px; }
-      label { display: block; font-size: 14px; font-weight: 500; margin-top: 12px; }
-      input { width: 100%; height: 48px; margin-top: 6px; border-radius: 12px; border: 1px solid #e3dcd0; background: #fffdf8; padding: 0 12px; font: inherit; }
-      .gate { position: fixed; inset: 0; background: #f4f1ea; z-index: 20; display: grid; }
-      @media (min-width: 900px) { .gate { grid-template-columns: 1fr 1fr; } .gate-side { display: flex !important; } }
-      .gate-side { display: none; background: #1a1916; color: #f4f1ea; padding: 40px; flex-direction: column; justify-content: space-between; }
-      .gate-main { padding: 28px 20px; display: flex; flex-direction: column; justify-content: center; max-width: 460px; margin: 0 auto; }
-      .check { display: flex; gap: 10px; border: 1px solid #e3dcd0; background: #fffdf8; border-radius: 16px; padding: 12px; margin-top: 10px; font-size: 14px; }
-      .note { color: #0f6e56; font-size: 14px; }
-      footer { margin-top: 48px; background: #1a1916; color: #f4f1ea; padding: 28px 0; font-size: 13px; }
-      footer a { color: #f4f1ea; }
-    </style>
-  </head>
-  <body>
-    <div id="gate" class="gate">
-      <div class="gate-side">
-        <div class="mark">Axiom<small style="color:#f4f1ea99">Research use only</small></div>
-        <h2 style="font-size:42px;line-height:1.05">For the bench, not the body.</h2>
-        <p>Family owned · Austin, Texas</p>
-      </div>
-      <div class="gate-main">
-        <div class="mark">Axiom<small>Research use only</small></div>
-        <h1 style="font-size:36px">Researcher verification</h1>
-        <p class="muted">Research compounds for laboratory work only. Confirm before you continue.</p>
-        <label class="check"><input id="age" type="checkbox" /> I am at least 21 years of age.</label>
-        <label class="check"><input id="research" type="checkbox" /> I am buying for laboratory research only, not for human or veterinary use.</label>
-        <button id="enter" class="btn" style="margin-top:14px;width:100%" disabled>Enter Axiom</button>
-        <p class="muted" style="font-size:12px">Products are not for human or veterinary use and have not been evaluated by the FDA.</p>
-      </div>
-    </div>
-    <div class="bar">Free shipping on every order · Research use only</div>
-    <div class="wrap">
-      <header>
-        <a class="mark" href="./">Axiom<small>Research use only</small></a>
-        <nav>
-          <a href="#catalog">Shop</a>
-          <a href="#connect">WooCommerce</a>
-        </nav>
-      </header>
-      <section class="hero">
-        <div>
-          <p class="kicker">Family owned · Austin</p>
-          <h1>Ten tests. Then it ships.</h1>
-          <p class="muted">This page is the public site. The sample catalog is built in. Connect WooCommerce and your products replace it.</p>
-          <p style="display:flex;gap:10px;flex-wrap:wrap">
-            <a class="btn" href="#catalog">Shop compounds</a>
-            <a class="btn line" href="#connect">Connect WooCommerce</a>
-          </p>
-        </div>
-        <img src="media/hero.jpg" alt="Three research vials" style="width:100%;border-radius:24px" />
-      </section>
-      <section id="catalog">
-        <h2>Compounds</h2>
-        <p id="source" class="muted">Sample catalog.</p>
-        <div id="grid" class="grid" style="margin-top:16px"></div>
-      </section>
-      <section id="connect" style="padding:48px 0">
-        <div class="panel">
-          <p class="kicker">WooCommerce</p>
-          <h2>Connect your WordPress store</h2>
-          <p class="muted">Install the plugin in <strong>wordpress/axiom-headless</strong>, activate it, then paste your site URL. A read-only REST key is optional and stays in this browser only.</p>
-          <form id="form">
-            <label>Store URL<input id="url" placeholder="https://yourstore.com" required /></label>
-            <label>Consumer key<input id="key" placeholder="ck_ optional" autocomplete="off" /></label>
-            <label>Consumer secret<input id="secret" type="password" placeholder="cs_ optional" autocomplete="off" /></label>
-            <p id="msg" class="note"></p>
-            <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-              <button class="btn" type="submit">Save and load products</button>
-              <button class="btn line" id="clear" type="button">Use sample catalog</button>
-            </p>
-          </form>
-        </div>
-      </section>
-    </div>
-    <footer>
-      <div class="wrap">USA made · Research use only. Not for human or veterinary use. Not evaluated by the FDA.<br />© 2027 Axiom Research</div>
-    </footer>
-    <script>
-      const money = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n || 0);
-      const gate = document.getElementById("gate");
-      const age = document.getElementById("age");
-      const research = document.getElementById("research");
-      const enter = document.getElementById("enter");
-      if (localStorage.getItem("axiom-gate") === "1") gate.remove();
-      function sync() { enter.disabled = !(age.checked && research.checked); }
-      age.onchange = research.onchange = sync;
-      enter.onclick = () => { localStorage.setItem("axiom-gate", "1"); gate.remove(); };
-      const grid = document.getElementById("grid");
-      const source = document.getElementById("source");
-      function card(item) {
-        const el = document.createElement("article");
-        el.className = "card";
-        const href = item.permalink || ("#p-" + item.slug);
-        el.innerHTML = '<a href="' + href + '"' + (item.permalink ? ' target="_blank" rel="noreferrer"' : "") + '><img alt="' + item.name.replace(/"/g, "") + '" src="' + item.image + '"></a><div><p class="kicker">' + (item.permalink ? "WooCommerce" : "Research use only") + '</p><strong>' + item.name + '</strong><span>' + money(item.price) + '</span>' + (item.permalink ? '<a href="' + item.permalink + '" target="_blank" rel="noreferrer">Buy on your store</a>' : "") + "</div>";
-        return el;
-      }
-      function paint(items, label) {
-        grid.replaceChildren(...items.map(card));
-        source.textContent = label;
-      }
-      async function sample() {
-        const items = await fetch("catalog.json").then((r) => r.json());
-        paint(items, "Sample catalog. Connect WooCommerce to replace it.");
-      }
-      async function loadWoo(config) {
-        const origin = new URL(config.url).origin;
-        const authed = config.key && config.secret;
-        const path = authed ? "/wp-json/wc/v3/products?per_page=24&status=publish" : "/wp-json/wc/store/v1/products?per_page=24";
-        const headers = { Accept: "application/json" };
-        if (authed) headers.Authorization = "Basic " + btoa(config.key + ":" + config.secret);
-        const res = await fetch(origin + path, { headers });
-        if (!res.ok) throw new Error("Store responded " + res.status + ". Activate the Axiom Headless plugin, then try again.");
-        const body = await res.json();
-        if (!Array.isArray(body)) throw new Error("That URL did not return products.");
-        return body.map((raw) => {
-          const prices = raw.prices || {};
-          const price = prices.price != null ? Number(prices.price) / 10 ** Number(prices.currency_minor_unit ?? 2) : Number(raw.price || 0);
-          return {
-            name: String(raw.name || "").replace(/<[^>]+>/g, ""),
-            price,
-            image: (raw.images && raw.images[0] && raw.images[0].src) || "media/vial-pine.jpg",
-            permalink: raw.permalink || origin,
-          };
-        });
-      }
-      document.getElementById("form").onsubmit = async (e) => {
-        e.preventDefault();
-        const config = { url: document.getElementById("url").value.trim(), key: document.getElementById("key").value.trim(), secret: document.getElementById("secret").value.trim() };
-        const msg = document.getElementById("msg");
-        msg.textContent = "Checking the store…";
-        try {
-          const items = await loadWoo(config);
-          localStorage.setItem("axiom-woo", JSON.stringify(config));
-          paint(items, items.length + " products from your WooCommerce store.");
-          msg.textContent = "Connected. Secrets stay in this browser, not in the repo.";
-        } catch (err) {
-          msg.textContent = err.message || "Could not reach that store.";
-        }
-      };
-      document.getElementById("clear").onclick = () => {
-        localStorage.removeItem("axiom-woo");
-        document.getElementById("msg").textContent = "Back on the sample catalog.";
-        sample();
-      };
-      (async () => {
-        await sample();
-        let config = null;
-        try { config = JSON.parse(localStorage.getItem("axiom-woo") || "null"); } catch (e) { config = null; }
-        if (!config || !config.url) {
-          try {
-            const published = await fetch("woo.json").then((r) => r.json());
-            if (published.url) config = { url: published.url, key: "", secret: "" };
-          } catch (e) { /* sample stays */ }
-        }
-        if (config && config.url) {
-          document.getElementById("url").value = config.url;
-          try {
-            const items = await loadWoo(config);
-            paint(items, items.length + " products from your WooCommerce store.");
-          } catch (err) {
-            document.getElementById("msg").textContent = err.message;
-          }
-        }
-      })();
-    </script>
-  </body>
-</html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axiom Research | Catalog preview</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#ebc777;--ink:#101112;--line:#dededb}
+body{margin:0;font:16px/1.48 Arial,sans-serif;color:var(--ink)}
+body:has(dialog[open]){overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer}
+button{background:none;border:0;padding:0;font-weight:600}
+button:disabled{opacity:.48;cursor:default}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover:enabled{opacity:.79}
+.wrap{width:min(1280px,92%);margin:auto}
+.row,nav,header,.spread{display:flex;align-items:center;gap:18px}
+.spread,header{justify-content:space-between}
+.bar{background:var(--gold);text-align:center;font-size:13px;font-weight:bold;padding:9px}
+header{height:84px}
+nav{gap:32px;font-size:15px}
+.logo{font:bold 28px/1 Arial;letter-spacing:3px;display:inline-flex;align-items:center;gap:10px}
+.logo:before{content:'';width:37px;height:33px;clip-path:polygon(50% 0,100% 100%,77% 100%,50% 44%,32% 80%,56% 80%,66% 100%,0 100%);background:linear-gradient(130deg,#865911,#f4ce78 55%,#a07021)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:18px;background:var(--ink);color:white;padding:15px 24px;font-size:15px;font-weight:bold;border-radius:8px}
+.gold{background:linear-gradient(110deg,#fae1a4,#dfb253);color:#121212}
+.hero,#gate{background:radial-gradient(ellipse at 76% 60%,#463922,transparent 36%),#0b0c0e;color:white}
+.hero{overflow:hidden}.hero>.wrap{display:grid;grid-template-columns:52% 48%;align-items:center;padding:64px 0;min-height:490px}
+small,.tag{font:bold 11px/1.5 Arial;letter-spacing:1.6px;text-transform:uppercase}
+.tag{color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:clamp(42px,5.4vw,78px);letter-spacing:-.057em;line-height:1.02;margin:18px 0}
+h2{font-size:clamp(32px,3.6vw,50px)}
+h3{letter-spacing:-.035em;font-size:21px}
+p{color:#595959;margin:14px 0 24px}
+.hero p,#gate p,footer p{color:#c4c3bf;max-width:460px;font-size:18px}
+.hero strong{color:var(--gold)}
+.stage{position:relative;display:grid;place-items:center;isolation:isolate;height:355px}
+.stage:before,.stage:after{content:'';position:absolute;width:85%;height:60%;border:1px solid #ecc27555;border-radius:50%;transform:rotate(-27deg);z-index:-1}
+.stage:after{transform:rotate(27deg);background:radial-gradient(circle at 15% 14%,#ffe8b2 2px,transparent 6px)}
+.vial{position:relative;font-size:1px;width:155em;height:252em;background:linear-gradient(90deg,#aaa9,white 6%,#ccc6 12%,#fff9 23%,#7773 54%,#fff8 86%,white 93%,#8889);border:2em solid #b0aba0;border-radius:33% 33% 15% 15% / 15% 15% 6% 6%;box-shadow:inset 0 -8em 4em #2227,0 14em 16em #0003;margin-top:48em;text-align:center;display:grid;align-items:center}
+.vial:before{content:'';position:absolute;top:-46em;left:7%;width:86%;height:52em;border-radius:9em;background:linear-gradient(#0000 42%,#0009 44%,#0002 48%,#fff6 53%,transparent 58%),linear-gradient(90deg,#876022,#e3bb69,#fff0bd,#af7c24 67%,#ecca7a 90%,#865917);box-shadow:0 5em 3em #0006}
+.label{background:linear-gradient(90deg,#090909,#303133 24%,#101114 77%,#252527,#070707);color:white;padding:25em 0;border-block:3em solid var(--gold)}
+.label b{font-size:20em;letter-spacing:.13em}
+.label i{display:block;font:normal 17em Arial;color:var(--gold);margin:12px 0}
+.label span{font-size:7em;letter-spacing:.14em}
+.stage .vial:not(:first-child){position:absolute;transform:translate(-105%,6%) rotate(-9deg);font-size:.79px;z-index:-1;filter:brightness(.78)}
+.stage .vial:last-child{transform:translate(105%,6%) rotate(9deg)}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+input,textarea{padding:14px;border:1px solid #ccc;border-radius:8px;width:100%;background:white}
+#search{max-width:340px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:26px 0}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px #0001;opacity:1}
+.pic{display:grid;place-items:center;background:radial-gradient(white,#f2f2ef);height:242px;position:relative}
+.pic .vial{font-size:.59px}
+.pic small{position:absolute;top:12px;left:14px;color:#5b5b58;font-size:9px}
+.card .spread{padding:18px;gap:6px}
+details{padding:22px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:bold}
+footer{background:#101112;color:white;padding:44px 0}
+dialog{border:0;padding:32px;width:min(540px,100%);max-width:100%;max-height:100dvh;border-radius:16px}
+dialog::backdrop{background:#0009;backdrop-filter:blur(5px)}
+#gate{width:100%;height:100dvh;margin:0;max-width:none;border-radius:0;padding:22px;background:radial-gradient(ellipse at top,#42361f,transparent 60%),#0b0c0e}
+#gate[open]{display:grid;grid-template-columns:100%;place-items:center}
+.panel{width:min(490px,100%);min-width:0;background:#141515;border:1px solid #dfbf774f;padding:38px;border-radius:20px;box-shadow:0 28px 100px #0007}
+.panel h2{font-size:36px;margin-top:32px}
+#gate p{font-size:16px}
+label{display:block;margin:15px 0}
+.check{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;flex:none;margin:1px 0;accent-color:#dab561}
+dialog .btn{width:100%;margin:10px 0}
+.exit{display:block;text-align:center;margin:12px auto;color:#ccc;font-size:14px}
+#modal.drawer{margin:0 0 0 auto;height:100dvh;border-radius:0}
+dialog h2{font-size:30px}
+dialog .row{gap:8px}
+.choice,.qty button{border:1px solid #bbb;padding:10px;border-radius:7px;flex:1}
+.active{background:#fff5dd;border-color:#916817}
+.qty input{width:75px;text-align:center;padding:10px}
+.line{padding:15px 0;border-bottom:1px solid var(--line)}
+.line button{font-size:13px;text-decoration:underline}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}nav{gap:13px}.stage{zoom:.77}}
+@media(max-width:760px){
+header{height:auto;flex-wrap:wrap;padding:14px 0;gap:14px}
+nav{order:3;width:100%;justify-content:space-between;font-size:13px;gap:4px}
+.logo{font-size:22px}
+header .btn{padding:10px 15px}
+.hero>.wrap{grid-template-columns:100%;padding:34px 0 20px}
+.hero p{font-size:16px}
+.stage{zoom:.66;margin-top:28px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pic{height:190px}.pic .vial{font-size:.45px}
+.card .spread{padding:12px;display:block}
+.card h3{font-size:17px}
+#catalog>.spread{display:block}
+#search{max-width:none}
+section{padding:26px 0}
+.panel,dialog{padding:22px}
+.panel h2{font-size:30px}
+.bar{font-size:11px}
+}
+</style>
+<body>
+<div class="bar">Free shipping on every order · <span id="timer"></span></div>
+<header class="wrap"><a class="logo" href="#">AXIOM</a><nav><a href="#catalog">Shop</a><a href="#plans">Subscriptions</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><button class="btn" onclick="openCart()">Cart (<span id="count">0</span>)</button></header>
+<main>
+<div class="hero"><div class="wrap"><div><span class="tag">Preview · Family owned &nbsp; / &nbsp; Research use only</span>
+<h1>Research<br>compounds<strong>.</strong></h1>
+<p>Explore the Axiom catalog by compound name. Orders placed before 3 PM Eastern ship the same day.</p>
+<a class="btn gold" href="#catalog">Browse compounds &nbsp; →</a></div><div class="stage" id="art" aria-hidden="true"></div></div></div>
+<div class="wrap">
+<section id="catalog"><div class="spread"><h2>Compound catalog</h2><input id="search" type="search" aria-label="Search compounds" placeholder="Search by name or abbreviation"></div>
+<small id="status">Preview · Sample prices and packaging</small><div class="grid" id="products"></div></section>
+<section id="faq"><h2>Frequently asked questions</h2>
+<details><summary>Who can order?</summary><p>Qualified researchers aged 21 or older. Products are for laboratory research only and are excluded from human and veterinary use.</p></details>
+<details><summary>When will my order ship?</summary><p>Shipping is free. The daily dispatch cutoff is 3 PM Eastern. Orders placed after the cutoff ship the next day.</p></details>
+<details><summary>How do I request a certificate of analysis?</summary><p>Include the compound name and lot number in your <a href="#contact"><u>document request</u></a> so our team can identify the relevant batch.</p></details>
+<details><summary>How does the 90-day satisfaction guarantee work?</summary><p>Contact us within 90 days of delivery with your order number and a description of your concern for review.</p></details>
+</section></div></main>
+<footer><div class="wrap"><a class="logo" href="#">AXIOM</a><p>For laboratory research only. Not for human or veterinary use.</p><button onclick="verify()">Researcher agreement</button></div></footer>
+<dialog id="gate" aria-labelledby="verifyTitle"><div class="panel"><div class="logo">AXIOM</div><h2 id="verifyTitle">Researcher verification</h2><p>Our catalog is restricted to qualified laboratory researchers.</p>
+<form id="agreement"><label class="check"><input required type="checkbox">I am at least 21 years old.</label><label class="check"><input required type="checkbox">I am a qualified researcher purchasing exclusively for laboratory research. No human or veterinary use.</label>
+<button class="btn gold">Enter Axiom →</button></form><button class="exit" id="leave">Not a researcher? Exit</button></div></dialog>
+<dialog id="modal" aria-labelledby="title"></dialog>
+<script>
+let memory
+try {memory=window.sessionStorage;memory.setItem('preview','yes')} catch {memory={removeItem(k){delete this[k]}}}
+const $=id=>document.getElementById(id), modal=$('modal'),gate=$('gate')
+const money=n=>'$'+(n/100).toFixed(2)
+const vial=name=>'<div class="vial"><div class="label"><b>AXIOM</b><i>'+name+'</i><span>RESEARCH USE ONLY</span></div></div>'
+$('art').innerHTML=['GHK-Cu','NAD+','KPV'].map(vial).join('')
+function verify(){memory.removeItem('verified');$('agreement').reset();gate.showModal()}
+gate.oncancel=e=>e.preventDefault()
+$('leave').onclick=()=>{memory.removeItem('verified');location.replace('about:blank')}
+$('agreement').onsubmit=e=>{e.preventDefault();memory.verified='yes';gate.close();route()}
+if(!memory.verified)verify()
+function tick(){
+ const [h,m,s]=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hourCycle:'h23'}).split(':').map(Number)
+ let left=54000-h*3600-m*60-s
+ $('timer').textContent=left<=0?'Next dispatch tomorrow': 'Ships today if ordered in '+[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(v=>String(v).padStart(2,'0')).join(':')
+}
+tick();setInterval(tick,1000)
+let items=[],cart=JSON.parse(memory.cart||'[]'),protect=false
+function save(){memory.cart=JSON.stringify(cart);$('count').textContent=cart.reduce((n,l)=>n+l.q,0)}
+save()
+function render(){
+ const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+ $('products').innerHTML=items.filter(p=>clean(p.name+(p.slug==='glp-3-rt'?' reta':'')).includes(clean($('search').value))).map(p=>'<a class="card" href="#p-'+p.slug+'"><div class="pic"><small>Research use only</small>'+vial(p.name.length>11?'AX':p.name)+'</div><div class="spread"><h3>'+p.name+'</h3>'+money(p.price*100)+'</div></a>').join('')||'No matching compounds. Try another name.'
+}
+$('search').oninput=render
+function closePanel(){modal.close();if(/^#(plans|contact|p-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#catalog')}
+modal.oncancel=e=>{e.preventDefault();closePanel()}
+function panel(title,html,drawer=false){
+ modal.className=drawer?'drawer':''
+ modal.innerHTML='<div class="spread"><h2 id="title">'+title+'</h2><button style="font-size:28px" aria-label="Close" onclick="closePanel()">×</button></div>'+html
+ if(!modal.open)modal.showModal()
+ modal.scrollTop=0
+}
+function route(){
+ if(gate.open)return
+ const hash=location.hash
+ if(hash==='#plans')return panel('Subscribe & save','<h3>20% off every month</h3><p>Select Subscribe & save on a product. Your full selected quantity repeats each month until canceled. One-time purchases are the default.</p><button class="btn" onclick="closePanel();location.hash=\'catalog\';$(\'catalog\').scrollIntoView()">Browse catalog →</button>')
+ if(hash==='#contact')return panel('Contact Axiom','<form><label>Full name<input autocomplete="name" required></label><label>Email<input type="email" autocomplete="email" required></label><label>Subject<input required></label><label>Inquiry<textarea rows="4" required></textarea></label><label>Attach documents<input type="file" multiple accept=".pdf,.png,.jpg,.jpeg"></label><button disabled class="btn">Send inquiry</button><small>Preview only · Uploads and sending disabled</small></form>')
+ const p=items.find(x=>'#p-'+x.slug===hash)
+ if(!p){modal.close();return}
+ panel(p.name,'<div class="pic">'+vial(p.name.length>11?'AX':p.name)+'</div><p>Research use only · '+money(p.price*100)+' per unit</p><div class="row">'+[1,2,3].map(n=>'<button class="choice" data-n="'+n+'">Buy '+n+'</button>').join('')+'</div><br><div class="spread"><b>Quantity</b><div class="row qty"><button id="minus" aria-label="Decrease">−</button><input id="units" aria-label="Quantity" type="number" min="1" max="999" value="2"><button id="plus" aria-label="Increase">+</button></div></div><label class="check"><input type="checkbox" id="monthly">Subscribe & save 20% monthly</label><small id="terms"></small><button class="btn gold" id="add"></button>')
+ const input=$('units'),sub=$('monthly')
+ function update(){
+ const q=Number(input.value)
+ modal.querySelectorAll('.choice').forEach(b=>{b.classList.toggle('active',+b.dataset.n===q);b.setAttribute('aria-pressed',String(+b.dataset.n===q))})
+ $('add').disabled=!q||!input.validity.valid
+ $('terms').textContent=sub.checked?q+' units each month until canceled':'One-time purchase'
+ $('add').textContent='Add to cart · '+money(q*p.price*(sub.checked?80:100))+(sub.checked?' / month':'')
+ }
+ modal.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{input.value=b.dataset.n;update()})
+ $('minus').onclick=()=>{input.stepDown();update()}
+ $('plus').onclick=()=>{input.stepUp();update()}
+ input.oninput=sub.onchange=update
+ $('add').onclick=()=>{
+ const match=cart.find(l=>l.slug===p.slug&&l.sub===sub.checked)
+ if(match)match.q+=+input.value
+ else cart.push({slug:p.slug,q:+input.value,sub:sub.checked})
+ save();closePanel();openCart()
+ }
+ update()
+}
+function openCart(){
+ let total=0,discount=0
+ const rows=cart.map((l,i)=>{
+ const p=items.find(x=>x.slug===l.slug)
+ if(!p)return ''
+ const value=p.price*100*l.q
+ total+=value;if(l.sub)discount+=value*.2
+ return '<div class="line"><div class="spread"><b>'+p.name+' × '+Number(l.q)+'</b>'+money(value)+'</div><div class="spread">'+(l.sub?'Monthly · 20% off':'One time')+'<button onclick="cart.splice('+i+',1);save();openCart()">Remove</button></div></div>'
+ }).join('')
+ if(!rows){protect=false;return panel('Your cart','<p>Your cart is empty.</p><button class="btn" onclick="closePanel();$(\'catalog\').scrollIntoView()">Explore catalog</button>',true)}
+ panel('Your cart',rows+'<label class="check"><input id="protect" type="checkbox" '+(protect?'checked':'')+'>Shipping protection · $4.95</label><div class="row"><input placeholder="Promo code" aria-label="Promo code"><button disabled>Apply</button></div><p>Free shipping included</p><div class="spread">Subtotal <b>'+money(total)+'</b></div><div class="spread">Discount <b>−'+money(discount)+'</b></div><div class="spread line">Total today <b>'+money(total-discount+(protect?495:0))+'</b></div><button disabled class="btn">Proceed to checkout</button><small>Preview · Checkout and promo codes unavailable</small>',true)
+ $('protect').onchange=e=>{protect=e.target.checked;openCart()}
+}
+window.onhashchange=route
+items=[{"name":"GLP-3 RT","slug":"glp-3-rt","price":98},{"name":"GLP-2 TZ","slug":"glp-2-tz","price":78},{"name":"GLP-1 SG","slug":"glp-1-sg","price":64},{"name":"GHK-Cu","slug":"ghk-cu","price":36},{"name":"BPC-157","slug":"bpc-157","price":52},{"name":"TB-500","slug":"tb-500","price":64},{"name":"NAD+","slug":"nad","price":69},{"name":"GLOW","slug":"glow","price":72},{"name":"Tesamorelin","slug":"tesamorelin","price":76},{"name":"Ipamorelin","slug":"ipamorelin","price":32},{"name":"CJC-1295","slug":"cjc-1295","price":56},{"name":"MOTS-c","slug":"mots-c","price":44},{"name":"KPV","slug":"kpv","price":52},{"name":"Semax","slug":"semax","price":38},{"name":"Selank","slug":"selank","price":36},{"name":"Epithalon","slug":"epithalon","price":34},{"name":"AOD-9604","slug":"aod-9604","price":40},{"name":"AX-Repair","slug":"ax-repair","price":68},{"name":"Reconstitution Solution","slug":"recon","price":14.95}]
+render();route()
+</script></body></html>
