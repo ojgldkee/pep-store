@@ -517,7 +517,7 @@ body>.bar{font-size:14px;padding:9px 12px}
 .card .info h3,.card .info b{font-size:18px}
 .card .info .muted{font-size:14px}
 .card .btn{min-height:46px;font-size:15px}
-/* Product specifications displayed as a clearly labeled catalog sample. */
+/* Product specification badges. */
 .visual .spec-badges{position:absolute;top:13px;left:13px;right:13px;display:flex;justify-content:space-between;gap:6px;z-index:1;pointer-events:none}
 .visual .spec-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:99px;border:1px solid #e8e7e4;background:#fff;box-shadow:0 2px 8px #14141409;line-height:1.05;white-space:nowrap;font-size:10px;letter-spacing:.055em;font-weight:800;color:#27282a}
 .visual .spec-badge svg{width:13px;height:13px;flex:none;max-height:none;filter:none!important;animation:none!important;transform:none!important}
@@ -527,7 +527,7 @@ body>.bar{font-size:14px;padding:9px 12px}
 .product .visual .spec-badge svg{width:14px;height:14px}
 .product .visual .spec-caption{bottom:14px;font-size:11px}
 #modal.drawer .cart-thumb .spec-badges,#modal.drawer .cart-thumb .spec-caption{display:none}
-/* Review layout: sample content explicitly marked in header and every card. */
+/* Review layout with design disclosures. */
 .review-section{margin:36px auto 16px;padding:48px 0}
 .review-heading small{font-size:13px;color:#9b782f}
 .review-heading h2{font-size:clamp(30px,3vw,44px)}
@@ -634,8 +634,57 @@ body>.bar{font-size:11px}
 #modal.drawer .cart-cta{min-height:52px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.review-progress span{transition:none}}
+
+.design-notice{background:#f5f0e3;color:#75633f;border-bottom:1px solid #e8dfc8;text-align:center;font:600 11px/1.4 Inter,"Segoe UI",Arial,sans-serif;padding:6px 10px;letter-spacing:.015em}
+.design-notice[hidden]{display:none}
+.product .titleprice{margin-bottom:5px}
+.product .review-link{margin:0 0 12px}
+.product .below-buy{margin:12px 1px 0;color:#6b6760;font-size:12px}
+.product .quantity-line .qty{display:grid!important;grid-template-columns:44px 54px 44px;align-items:stretch;gap:0!important;min-height:46px;padding:0;border-radius:9px;overflow:hidden}
+.product .quantity-line .qty button{padding:0;width:auto!important;display:grid;place-items:center;line-height:1;min-width:0;height:100%;border:0!important;background:transparent}
+.product .quantity-line .qty #units{display:block;text-align:center!important;text-indent:0;box-sizing:border-box;width:100%!important;min-width:0;height:100%;padding:0!important;font-size:16px;line-height:44px;border:0!important;outline-offset:-2px;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums;margin:0}
+.product .quantity-line .qty #units::-webkit-inner-spin-button,.product .quantity-line .qty #units::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.visual .spec-badge:first-child svg{width:17px;height:auto;aspect-ratio:19/10;border-radius:1px}
+.product .visual .spec-badge:first-child svg{width:20px;height:auto}
+.visual .spec-badges:empty{display:none}
+/* Homepage hero timer and animated highlights */
+.hero-sale{display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px;background:#ffffff0a;border:1px solid #e6c77850;padding:12px 15px;border-radius:12px;margin-top:22px;max-width:100%}
+.hero-sale-label{font-size:10px;letter-spacing:.14em;color:#f4d88d;font-weight:750}
+.hero-sale-time{display:flex;align-items:center;gap:8px}
+.hero-time-unit{width:47px;min-width:0;text-align:center;background:#f5d99813;border:1px solid #f0d58f43;border-radius:7px;display:grid;gap:2px;padding:6px 5px}
+.hero-time-unit b{font-size:22px;font-variant-numeric:tabular-nums;color:#fff;line-height:1;font-weight:800}
+.hero-time-unit small{font-size:8px;color:#e1c887;letter-spacing:.07em;font-weight:650}
+.hero-sale-note{font-size:10px;line-height:1.25;color:#d7ccb1}
+.metrics-panel{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));align-items:center;gap:20px;background:#fff;border:1px solid #e9e4d8;border-radius:19px;padding:22px 28px;margin:24px 0 3px;box-shadow:0 8px 28px #2018000b}
+.metrics-intro small{color:#8c6c2c;font-size:11px;font-weight:750;letter-spacing:.14em}
+.metrics-intro h2{font-size:clamp(20px,2vw,31px);line-height:1.12;letter-spacing:-.035em;margin:7px 0 0;color:#181818}
+.metric-tile{display:grid;gap:3px;text-align:center;padding:9px 8px;border-left:1px solid #eee9dd;min-width:0}
+.metric-tile strong{font-size:clamp(26px,3.4vw,48px);font-variant-numeric:tabular-nums;letter-spacing:-.05em;line-height:1.03;color:#171717;white-space:nowrap}
+.metric-tile span:last-child{font-size:14px;font-weight:600;color:#706755}
+.metric-tile .metric-icon{color:#96702e;font-size:18px;line-height:1}
+.metric-dispatch strong{font-size:clamp(22px,2.8vw,38px)}
+@media(max-width:760px){
+.design-notice{font-size:10px;padding:5px 10px}
+.product .quantity-line .qty{grid-template-columns:42px 50px 42px;min-height:44px}
+.product .quantity-line .qty #units{line-height:42px}
+.visual .spec-badge:first-child svg{width:13px;height:auto}
+.product .visual .spec-badge:first-child svg{width:17px;height:auto}
+.product .below-buy{font-size:11px}
+.hero-sale{margin-top:17px;padding:10px 12px}
+.hero-time-unit{width:42px}
+.hero-time-unit b{font-size:20px}
+.metrics-panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;gap:13px;margin-top:17px}
+.metrics-intro{grid-column:1/-1;text-align:center}
+.metrics-intro h2{font-size:24px}
+.metric-tile{border-left:0;padding:8px 3px;background:#f9f7f1;border-radius:9px}
+.metric-tile strong{font-size:33px}
+.metric-tile span:last-child{font-size:12px}
+.metric-dispatch{grid-column:1/-1}
+.metric-dispatch strong{font-size:29px}
+}
 </style>
 <body>
+<div class="design-notice" id="design-notice" hidden>DESIGN PREVIEW · Illustrative specifications, ratings, statistics and offer timer. Checkout is disabled.</div>
 <div class="bar">Free shipping $150+ · <span id="timer"></span></div>
 <header class="wrap"><a class="logo" href="#">AXIOM</a><nav><a href="#catalog">Shop</a><a href="#plans">Subscriptions</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><button class="btn" onclick="openCart()">Cart (<span id="count">0</span>)</button></header>
 <main id="main"></main>
@@ -647,6 +696,10 @@ body>.bar{font-size:11px}
 let memory
 try {memory=window.sessionStorage;memory.setItem('preview','yes')} catch {memory={removeItem(k){delete this[k]}}}
 const $=id=>document.getElementById(id), modal=$('modal'),gate=$('gate')
+const DESIGN_PREVIEW=true
+const publicMetrics={customers:null,purity:null,saleEnd:null}
+const verifiedSpecs={}
+const previewSaleEnd=Date.now()+(40*3600+Math.floor(Math.random()*(8*3600+1)))*1000
 const money=n=>'$'+(n/100).toFixed(2)
 function verify(){memory.removeItem('verified');$('agreement').reset();gate.showModal()}
 gate.oncancel=e=>e.preventDefault()
@@ -687,8 +740,8 @@ function bottle(p){
  <text x="90" y="184" font-size="${p.name.length>12?9:p.name.length>8?15:20}" fill="${tone}">${p.name}</text>
  <text x="90" y="206" font-size="6.5" letter-spacing="1">RESEARCH USE ONLY</text></g></svg>`
 }
-const flagBadge="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 448 512\"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path fill=\"#c7333c\" d=\"M32 0C49.7 0 64 14.3 64 32l0 16 69-17.2c38.1-9.5 78.3-5.1 113.5 12.5c46.3 23.2 100.8 23.2 147.1 0l9.6-4.8C423.8 28.1 448 43.1 448 66.1l0 36.1-44.7 16.2c-42.8 15.6-90 13.9-131.6-4.6l-16.1-7.2c-20.3-9-41.8-14.7-63.6-16.9l0 32.2c17.4 2.1 34.4 6.7 50.6 13.9l16.1 7.2c49.2 21.9 105 23.8 155.6 5.4L448 136.3l0 62-44.7 16.2c-42.8 15.6-90 13.9-131.6-4.6l-16.1-7.2c-40.2-17.9-85-22.5-128.1-13.3L64 203.1l0 32.7 70.2-15.1c36.4-7.8 74.3-3.9 108.4 11.3l16.1 7.2c49.2 21.9 105 23.8 155.6 5.4L448 232.3l0 62-44.7 16.2c-42.8 15.6-90 13.9-131.6-4.6l-16.1-7.2c-40.2-17.9-85-22.5-128.1-13.3L64 299.1l0 32.7 70.2-15.1c36.4-7.8 74.3-3.9 108.4 11.3l16.1 7.2c49.2 21.9 105 23.8 155.6 5.4L448 328.3l0 33.5c0 13.3-8.3 25.3-20.8 30l-34.7 13c-46.2 17.3-97.6 14.6-141.7-7.4c-37.9-19-81.3-23.7-122.5-13.4L64 400l0 80c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64 0-70.5 0-32.7 0-63.3 0-32.7 0-63.3 0-32.7L0 64 0 32C0 14.3 14.3 0 32 0zm80 96A16 16 0 1 0 80 96a16 16 0 1 0 32 0zm32 0a16 16 0 1 0 0-32 16 16 0 1 0 0 32zm-32 48a16 16 0 1 0 -32 0 16 16 0 1 0 32 0zm32 0a16 16 0 1 0 0-32 16 16 0 1 0 0 32z\"/></svg>",purityBadge="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path fill=\"#15955c\" d=\"M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z\"/></svg>"
-const visual=p=>`<div class="visual" style="--tint:${color(p)[0]}">${bottle(p)}<div class="spec-badges" aria-label="Sample product specifications"><span class="spec-badge">${flagBadge} USA MADE</span>${p.slug==='recon'?'':`<span class="spec-badge">${purityBadge} 99%+ PURITY</span>`}</div><span class="spec-caption">Sample specifications</span></div>`
+const flagBadge="<svg viewBox=\"0 0 190 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"190\" height=\"100\" fill=\"#fff\"/><rect y=\"0\" width=\"190\" height=\"7.6923076923076925\" fill=\"#B31942\"/><rect y=\"15.384615384615385\" width=\"190\" height=\"7.6923076923076925\" fill=\"#B31942\"/><rect y=\"30.76923076923077\" width=\"190\" height=\"7.6923076923076925\" fill=\"#B31942\"/><rect y=\"46.15384615384615\" width=\"190\" height=\"7.6923076923076925\" fill=\"#B31942\"/><rect y=\"61.53846153846154\" width=\"190\" height=\"7.6923076923076925\" fill=\"#B31942\"/><rect y=\"76.92307692307692\" width=\"190\" height=\"7.6923076923076925\" fill=\"#B31942\"/><rect y=\"92.3076923076923\" width=\"190\" height=\"7.6923076923076925\" fill=\"#B31942\"/><rect width=\"76\" height=\"53.84615384615385\" fill=\"#0A3161\"/><polygon points=\"6.33,2.50 6.98,4.49 9.07,4.49 7.38,5.72 8.02,7.71 6.33,6.48 4.64,7.71 5.28,5.72 3.59,4.49 5.68,4.49\" fill=\"#fff\"/><polygon points=\"19.00,2.50 19.64,4.49 21.74,4.49 20.04,5.72 20.69,7.71 19.00,6.48 17.30,7.71 17.95,5.72 16.26,4.49 18.35,4.49\" fill=\"#fff\"/><polygon points=\"31.66,2.50 32.31,4.49 34.40,4.49 32.71,5.72 33.35,7.71 31.66,6.48 29.97,7.71 30.62,5.72 28.92,4.49 31.02,4.49\" fill=\"#fff\"/><polygon points=\"44.33,2.50 44.97,4.49 47.07,4.49 45.37,5.72 46.02,7.71 44.33,6.48 42.64,7.71 43.28,5.72 41.59,4.49 43.68,4.49\" fill=\"#fff\"/><polygon points=\"56.99,2.50 57.64,4.49 59.73,4.49 58.04,5.72 58.69,7.71 56.99,6.48 55.30,7.71 55.95,5.72 54.25,4.49 56.35,4.49\" fill=\"#fff\"/><polygon points=\"69.66,2.50 70.31,4.49 72.40,4.49 70.71,5.72 71.35,7.71 69.66,6.48 67.97,7.71 68.61,5.72 66.92,4.49 69.01,4.49\" fill=\"#fff\"/><polygon points=\"12.66,7.88 13.31,9.87 15.40,9.87 13.71,11.10 14.35,13.09 12.66,11.86 10.97,13.09 11.61,11.10 9.92,9.87 12.01,9.87\" fill=\"#fff\"/><polygon points=\"25.33,7.88 25.97,9.87 28.07,9.87 26.37,11.10 27.02,13.09 25.33,11.86 23.63,13.09 24.28,11.10 22.59,9.87 24.68,9.87\" fill=\"#fff\"/><polygon points=\"37.99,7.88 38.64,9.87 40.73,9.87 39.04,11.10 39.68,13.09 37.99,11.86 36.30,13.09 36.95,11.10 35.25,9.87 37.35,9.87\" fill=\"#fff\"/><polygon points=\"50.66,7.88 51.30,9.87 53.40,9.87 51.70,11.10 52.35,13.09 50.66,11.86 48.97,13.09 49.61,11.10 47.92,9.87 50.01,9.87\" fill=\"#fff\"/><polygon points=\"63.32,7.88 63.97,9.87 66.06,9.87 64.37,11.10 65.02,13.09 63.32,11.86 61.63,13.09 62.28,11.10 60.58,9.87 62.68,9.87\" fill=\"#fff\"/><polygon points=\"6.33,13.26 6.98,15.25 9.07,15.25 7.38,16.48 8.02,18.47 6.33,17.24 4.64,18.47 5.28,16.48 3.59,15.25 5.68,15.25\" fill=\"#fff\"/><polygon points=\"19.00,13.26 19.64,15.25 21.74,15.25 20.04,16.48 20.69,18.47 19.00,17.24 17.30,18.47 17.95,16.48 16.26,15.25 18.35,15.25\" fill=\"#fff\"/><polygon points=\"31.66,13.26 32.31,15.25 34.40,15.25 32.71,16.48 33.35,18.47 31.66,17.24 29.97,18.47 30.62,16.48 28.92,15.25 31.02,15.25\" fill=\"#fff\"/><polygon points=\"44.33,13.26 44.97,15.25 47.07,15.25 45.37,16.48 46.02,18.47 44.33,17.24 42.64,18.47 43.28,16.48 41.59,15.25 43.68,15.25\" fill=\"#fff\"/><polygon points=\"56.99,13.26 57.64,15.25 59.73,15.25 58.04,16.48 58.69,18.47 56.99,17.24 55.30,18.47 55.95,16.48 54.25,15.25 56.35,15.25\" fill=\"#fff\"/><polygon points=\"69.66,13.26 70.31,15.25 72.40,15.25 70.71,16.48 71.35,18.47 69.66,17.24 67.97,18.47 68.61,16.48 66.92,15.25 69.01,15.25\" fill=\"#fff\"/><polygon points=\"12.66,18.64 13.31,20.63 15.40,20.63 13.71,21.86 14.35,23.85 12.66,22.62 10.97,23.85 11.61,21.86 9.92,20.63 12.01,20.63\" fill=\"#fff\"/><polygon points=\"25.33,18.64 25.97,20.63 28.07,20.63 26.37,21.86 27.02,23.85 25.33,22.62 23.63,23.85 24.28,21.86 22.59,20.63 24.68,20.63\" fill=\"#fff\"/><polygon points=\"37.99,18.64 38.64,20.63 40.73,20.63 39.04,21.86 39.68,23.85 37.99,22.62 36.30,23.85 36.95,21.86 35.25,20.63 37.35,20.63\" fill=\"#fff\"/><polygon points=\"50.66,18.64 51.30,20.63 53.40,20.63 51.70,21.86 52.35,23.85 50.66,22.62 48.97,23.85 49.61,21.86 47.92,20.63 50.01,20.63\" fill=\"#fff\"/><polygon points=\"63.32,18.64 63.97,20.63 66.06,20.63 64.37,21.86 65.02,23.85 63.32,22.62 61.63,23.85 62.28,21.86 60.58,20.63 62.68,20.63\" fill=\"#fff\"/><polygon points=\"6.33,24.02 6.98,26.01 9.07,26.01 7.38,27.24 8.02,29.23 6.33,28.00 4.64,29.23 5.28,27.24 3.59,26.01 5.68,26.01\" fill=\"#fff\"/><polygon points=\"19.00,24.02 19.64,26.01 21.74,26.01 20.04,27.24 20.69,29.23 19.00,28.00 17.30,29.23 17.95,27.24 16.26,26.01 18.35,26.01\" fill=\"#fff\"/><polygon points=\"31.66,24.02 32.31,26.01 34.40,26.01 32.71,27.24 33.35,29.23 31.66,28.00 29.97,29.23 30.62,27.24 28.92,26.01 31.02,26.01\" fill=\"#fff\"/><polygon points=\"44.33,24.02 44.97,26.01 47.07,26.01 45.37,27.24 46.02,29.23 44.33,28.00 42.64,29.23 43.28,27.24 41.59,26.01 43.68,26.01\" fill=\"#fff\"/><polygon points=\"56.99,24.02 57.64,26.01 59.73,26.01 58.04,27.24 58.69,29.23 56.99,28.00 55.30,29.23 55.95,27.24 54.25,26.01 56.35,26.01\" fill=\"#fff\"/><polygon points=\"69.66,24.02 70.31,26.01 72.40,26.01 70.71,27.24 71.35,29.23 69.66,28.00 67.97,29.23 68.61,27.24 66.92,26.01 69.01,26.01\" fill=\"#fff\"/><polygon points=\"12.66,29.40 13.31,31.39 15.40,31.39 13.71,32.62 14.35,34.61 12.66,33.38 10.97,34.61 11.61,32.62 9.92,31.39 12.01,31.39\" fill=\"#fff\"/><polygon points=\"25.33,29.40 25.97,31.39 28.07,31.39 26.37,32.62 27.02,34.61 25.33,33.38 23.63,34.61 24.28,32.62 22.59,31.39 24.68,31.39\" fill=\"#fff\"/><polygon points=\"37.99,29.40 38.64,31.39 40.73,31.39 39.04,32.62 39.68,34.61 37.99,33.38 36.30,34.61 36.95,32.62 35.25,31.39 37.35,31.39\" fill=\"#fff\"/><polygon points=\"50.66,29.40 51.30,31.39 53.40,31.39 51.70,32.62 52.35,34.61 50.66,33.38 48.97,34.61 49.61,32.62 47.92,31.39 50.01,31.39\" fill=\"#fff\"/><polygon points=\"63.32,29.40 63.97,31.39 66.06,31.39 64.37,32.62 65.02,34.61 63.32,33.38 61.63,34.61 62.28,32.62 60.58,31.39 62.68,31.39\" fill=\"#fff\"/><polygon points=\"6.33,34.78 6.98,36.77 9.07,36.77 7.38,38.00 8.02,39.99 6.33,38.76 4.64,39.99 5.28,38.00 3.59,36.77 5.68,36.77\" fill=\"#fff\"/><polygon points=\"19.00,34.78 19.64,36.77 21.74,36.77 20.04,38.00 20.69,39.99 19.00,38.76 17.30,39.99 17.95,38.00 16.26,36.77 18.35,36.77\" fill=\"#fff\"/><polygon points=\"31.66,34.78 32.31,36.77 34.40,36.77 32.71,38.00 33.35,39.99 31.66,38.76 29.97,39.99 30.62,38.00 28.92,36.77 31.02,36.77\" fill=\"#fff\"/><polygon points=\"44.33,34.78 44.97,36.77 47.07,36.77 45.37,38.00 46.02,39.99 44.33,38.76 42.64,39.99 43.28,38.00 41.59,36.77 43.68,36.77\" fill=\"#fff\"/><polygon points=\"56.99,34.78 57.64,36.77 59.73,36.77 58.04,38.00 58.69,39.99 56.99,38.76 55.30,39.99 55.95,38.00 54.25,36.77 56.35,36.77\" fill=\"#fff\"/><polygon points=\"69.66,34.78 70.31,36.77 72.40,36.77 70.71,38.00 71.35,39.99 69.66,38.76 67.97,39.99 68.61,38.00 66.92,36.77 69.01,36.77\" fill=\"#fff\"/><polygon points=\"12.66,40.16 13.31,42.15 15.40,42.15 13.71,43.38 14.35,45.37 12.66,44.14 10.97,45.37 11.61,43.38 9.92,42.15 12.01,42.15\" fill=\"#fff\"/><polygon points=\"25.33,40.16 25.97,42.15 28.07,42.15 26.37,43.38 27.02,45.37 25.33,44.14 23.63,45.37 24.28,43.38 22.59,42.15 24.68,42.15\" fill=\"#fff\"/><polygon points=\"37.99,40.16 38.64,42.15 40.73,42.15 39.04,43.38 39.68,45.37 37.99,44.14 36.30,45.37 36.95,43.38 35.25,42.15 37.35,42.15\" fill=\"#fff\"/><polygon points=\"50.66,40.16 51.30,42.15 53.40,42.15 51.70,43.38 52.35,45.37 50.66,44.14 48.97,45.37 49.61,43.38 47.92,42.15 50.01,42.15\" fill=\"#fff\"/><polygon points=\"63.32,40.16 63.97,42.15 66.06,42.15 64.37,43.38 65.02,45.37 63.32,44.14 61.63,45.37 62.28,43.38 60.58,42.15 62.68,42.15\" fill=\"#fff\"/><polygon points=\"6.33,45.54 6.98,47.53 9.07,47.53 7.38,48.76 8.02,50.75 6.33,49.52 4.64,50.75 5.28,48.76 3.59,47.53 5.68,47.53\" fill=\"#fff\"/><polygon points=\"19.00,45.54 19.64,47.53 21.74,47.53 20.04,48.76 20.69,50.75 19.00,49.52 17.30,50.75 17.95,48.76 16.26,47.53 18.35,47.53\" fill=\"#fff\"/><polygon points=\"31.66,45.54 32.31,47.53 34.40,47.53 32.71,48.76 33.35,50.75 31.66,49.52 29.97,50.75 30.62,48.76 28.92,47.53 31.02,47.53\" fill=\"#fff\"/><polygon points=\"44.33,45.54 44.97,47.53 47.07,47.53 45.37,48.76 46.02,50.75 44.33,49.52 42.64,50.75 43.28,48.76 41.59,47.53 43.68,47.53\" fill=\"#fff\"/><polygon points=\"56.99,45.54 57.64,47.53 59.73,47.53 58.04,48.76 58.69,50.75 56.99,49.52 55.30,50.75 55.95,48.76 54.25,47.53 56.35,47.53\" fill=\"#fff\"/><polygon points=\"69.66,45.54 70.31,47.53 72.40,47.53 70.71,48.76 71.35,50.75 69.66,49.52 67.97,50.75 68.61,48.76 66.92,47.53 69.01,47.53\" fill=\"#fff\"/></svg>",purityBadge="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc. --><path fill=\"#15955c\" d=\"M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z\"/></svg>"
+const visual=p=>`<div class="visual" style="--tint:${color(p)[0]}">${bottle(p)}<div class="spec-badges" aria-label="Product specifications">${DESIGN_PREVIEW||verifiedSpecs[p.slug]?.usaMade?`<span class="spec-badge">${flagBadge} USA MADE</span>`:''}${p.slug!=='recon'&&(DESIGN_PREVIEW||verifiedSpecs[p.slug]?.purity>=99)?`<span class="spec-badge">${purityBadge} 99%+ PURITY</span>`:''}</div></div>`
 const link=p=>'#p-'+p.slug
 const card=p=>`<article class="card"><a href="${link(p)}">${visual(p)}<div class="info"><h3>${p.name}</h3><b>${money(price(p))}</b> <span class="muted">per unit</span></div></a><button class="btn" onclick="add('${p.slug}',1,false)">＋ Add to cart</button></article>`
 const rail=(title,list)=>`<section><div class="spread railhead"><h2>${title}</h2><div class="row"><button class="arrow" aria-label="Previous products" onclick="move(-1)">←</button><button class="arrow" aria-label="Next products" onclick="move(1)">→</button></div></div><div id="rail" class="rail">${list.map(card).join('')}</div><center><a class="btn" href="#catalog">View all ${items.length} products →</a></center></section>`
@@ -697,7 +750,46 @@ function move(d){
  r.scrollTo({left:d>0&&r.scrollLeft+r.clientWidth>=r.scrollWidth-2?0:d<0&&!r.scrollLeft?r.scrollWidth:r.scrollLeft+d*r.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 const shipping=()=>`<section class="split soft"><div><small class="bronze">Dispatch schedule</small><h2>Same-day shipping.</h2><p>Free on orders $150 and above. The daily cutoff is 3 PM Eastern.</p></div><div><small id="cutoff"></small><div class="clock" id="clock"></div><span class="muted">Hours &nbsp; / &nbsp; Minutes &nbsp; / &nbsp; Seconds</span></div></section>`
+function activeSaleEnd(){
+ const actual=publicMetrics.saleEnd?Date.parse(publicMetrics.saleEnd):null
+ return DESIGN_PREVIEW?previewSaleEnd:Number.isFinite(actual)?actual:null
+}
+function saleTimer(){
+ const end=activeSaleEnd()
+ if(!end||end<=Date.now())return ''
+ return `<div class="hero-sale"><span class="hero-sale-label">${DESIGN_PREVIEW?'OFFER TIMER · DESIGN PREVIEW':'OFFER ENDS IN'}</span><div class="hero-sale-time" id="sale-clock" aria-label="Offer countdown"></div>${DESIGN_PREVIEW?'<span class="hero-sale-note">Simulated countdown resets on reload.</span>':''}</div>`
+}
+function countMetrics(){
+ const customers=DESIGN_PREVIEW?8500:publicMetrics.customers,purity=DESIGN_PREVIEW?99:publicMetrics.purity
+ if(customers==null&&purity==null)return ''
+ return `<section class="metrics-panel" aria-label="${DESIGN_PREVIEW?'Illustrative statistics':'Axiom statistics'}"><div class="metrics-intro"><small>${DESIGN_PREVIEW?'DESIGN PREVIEW':'AXIOM RESEARCH'}</small><h2>Precision in every detail.</h2></div>${customers!=null?`<div class="metric-tile"><span class="metric-icon">◎</span><strong data-count-target="${customers}" data-count-suffix="+">0+</strong><span>Customers</span></div>`:''}${purity!=null?`<div class="metric-tile"><span class="metric-icon">✓</span><strong data-count-target="${purity}" data-count-suffix="%">0%</strong><span>Purity</span></div>`:''}<div class="metric-tile metric-dispatch"><span class="metric-icon">↗</span><strong>3 PM ET</strong><span>Same-day dispatch cutoff</span></div></section>`
+}
+let counterGeneration=0
+function animateMetrics(){
+ const nodes=Array.from(document.querySelectorAll('[data-count-target]')),generation=++counterGeneration
+ if(!nodes.length)return
+ const raf=window.requestAnimationFrame?.bind(window)
+ const reduced=typeof window.matchMedia==='function'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches
+ const render=t=>nodes.forEach(el=>{const v=Number(el.dataset.countTarget)||0,precision=Number.isInteger(v)?0:2;el.textContent=(v*t).toLocaleString('en-US',{maximumFractionDigits:precision,minimumFractionDigits:precision})+el.dataset.countSuffix})
+ if(!raf||reduced){render(1);return}
+ let start
+ function frame(now){
+ if(generation!==counterGeneration)return
+ start??=now
+ const progress=Math.min(1,(now-start)/1550),ease=1-Math.pow(1-progress,3)
+ render(ease)
+ if(progress<1)raf(frame)
+ }
+ raf(frame)
+}
+function updateSaleTimer(){
+ const el=$('sale-clock');if(!el)return
+ const end=activeSaleEnd();if(!end)return
+ const left=Math.max(0,Math.ceil((end-Date.now())/1000)),segments=[['DAYS',Math.floor(left/86400)],['HRS',Math.floor(left/3600)%24],['MIN',Math.floor(left/60)%60],['SEC',left%60]]
+ el.innerHTML=left?segments.map(([label,n])=>`<span class="hero-time-unit"><b>${String(n).padStart(2,'0')}</b><small>${label}</small></span>`).join(''):`<span>${DESIGN_PREVIEW?'Timer finished':'Offer ended'}</span>`
+}
 function tick(){
+ updateSaleTimer()
  const [h,m,s]=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hourCycle:'h23'}).split(':').map(Number)
  const left=54000-h*3600-m*60-s
  const display=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(v=>String(v).padStart(2,'0')).join(' : ')
@@ -706,10 +798,10 @@ function tick(){
 }
 function home(){
  const strip='FREE SHIPPING ON ORDERS $150+　 ✦　 FAMILY OWNED　 ✦　 90-DAY SATISFACTION GUARANTEE　 ✦　 RESEARCH USE ONLY　 ✦　 '
- return `<div class="wrap"><div class="banner"><div><small class="tag">Axiom Research &nbsp; / &nbsp; Laboratory use only</small><h1>Research<br><em>compounds.</em></h1><p>Explore all 19 catalog entries, compare prices and find documentation for your lot.</p><div class="actions"><a class="btn gold" href="#catalog">Shop catalog →</a><a class="btn ghost" href="#reports">Lot documents</a></div></div>
+ return `<div class="wrap"><div class="banner"><div><small class="tag">Axiom Research &nbsp; / &nbsp; Laboratory use only</small><h1>Research<br><em>compounds.</em></h1><p>Explore all 19 catalog entries, compare prices and find documentation for your lot.</p><div class="actions"><a class="btn gold" href="#catalog">Shop catalog →</a><a class="btn ghost" href="#reports">Lot documents</a></div>${saleTimer()}</div>
  <div class="art"><div class="sparks"></div>${[items[3],items[0],items[6]].map(bottle).join('')}</div></div>
  <div class="perks"><div>Free shipping<span>Orders $150+</span></div><div>3 PM Eastern<span>Daily dispatch cutoff</span></div><div>90 days<span>Satisfaction guarantee</span></div><div>Save 20%<span>Monthly subscriptions</span></div></div>
- ${rail('Featured compounds',items.slice(0,8))}</div>
+ ${countMetrics()}${rail('Featured compounds',items.slice(0,8))}</div>
  <div class="ticker" aria-hidden="true"><div><span>${strip.repeat(3)}</span><span>${strip.repeat(3)}</span></div></div>
  <div class="wrap"><section class="night split" id="reports"><div><small class="tag">Lot documentation</small><h2>Check the label.<br><em>Match the lot.</em></h2><p>Find the lot number on your vial. Include it with the compound name when requesting a certificate of analysis.</p><a class="btn gold" href="#contact">Request a certificate →</a></div><div class="paper"><small>AXIOM / Document guide</small><h3>Certificate checklist</h3><div>01　 Compound name</div><div>02　 Lot number</div><div>03　 Test date</div><div>04　 Laboratory results</div></div></section>
  ${reviewsSection()}${shipping()}${faq}</div>`
@@ -725,7 +817,7 @@ function filterItems(){
  $('results').textContent=list.length+' results'
  $('products').innerHTML=list.map(card).join('')||'No matches. Try a different product name.'
 }
-/* Example content for layout review. Replace with the verified profile before accepting orders. */
+/* Fictional content for design review. Replace with verified profile before accepting orders. */
 const previewReviewData={score:4.5,count:2246,reviews:[
  {name:'Daniel K.',rating:5,date:'October 26',title:'Lorem ipsum dolor sit amet',text:'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae posuere nisl, eget aliquet metus.'},
  {name:'Avery L.',rating:5,date:'October 28',title:'Consectetur adipiscing elit',text:'Lorem ipsum dolor sit amet. Nulla facilisi. Donec vitae justo sed arcu interdum eleifend.'},
@@ -741,8 +833,9 @@ function reviewStars(score){
  return `<span class="trust-stars" role="img" aria-label="${score} out of 5 stars">${Array.from({length:5},(_,i)=>`<span class="trust-star" style="--star-fill:${Math.max(0,Math.min(1,Math.round((score-i)*2)/2))*100}%"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="white" d="m12 2 2.7 7.2 7.7.2-6.1 4.8 2.1 7.4-6.4-4.4-6.4 4.4 2.1-7.4L1.6 9.4l7.7-.2z"/></svg></span>`).join('')}</span>`
 }
 function reviewLink(){
- const live=hasReviewProfile(),data=live?reviewProfile:previewReviewData
- return `<a class="review-link" href="#reviews" onclick="event.preventDefault();$('reviews').scrollIntoView({behavior:'smooth'})">${reviewStars(data.score)}<b>${data.score.toFixed(1)}</b><u>${data.count.toLocaleString('en-US')} ${live?'reviews':'sample reviews'}</u></a>`
+ const live=hasReviewProfile();if(!live&&!DESIGN_PREVIEW)return '<a class="review-link neutral" href="#reviews" onclick="event.preventDefault();$(\'reviews\').scrollIntoView({behavior:\'smooth\'})">Customer reviews →</a>'
+ const data=live?reviewProfile:previewReviewData
+ return `<a class="review-link" href="#reviews" onclick="event.preventDefault();$('reviews').scrollIntoView({behavior:'smooth'})">${reviewStars(data.score)}<b>${data.score.toFixed(1)}</b><u>${data.count.toLocaleString('en-US')} ${live?'reviews':'preview reviews'}</u></a>`
 }
 function moveReviews(d){
  const el=$('review-rail');if(!el)return
@@ -756,10 +849,11 @@ function reviewScroll(el){
  if($('review-progress'))$('review-progress').style.transform='translateX('+(Math.max(0,Math.min(1,progress))*233.33)+'%)'
 }
 function reviewsSection(){
- const live=hasReviewProfile(),data=live?reviewProfile:previewReviewData
- return `<section id="reviews" class="review-section"><div class="review-heading"><small>${live?'AXIOM REVIEWS':'REVIEW LAYOUT PREVIEW'}</small><h2>Real customers, real reviews.</h2>${live?`<p>${data.count.toLocaleString('en-US')} reviews on Trustpilot</p>`:`<p>Sample rating and fictional reviews for design preview only · ${data.count.toLocaleString('en-US')} example reviews</p>`}</div>
- ${data.reviews.length?`<div class="review-rail" id="review-rail" tabindex="0" aria-label="${live?'Customer reviews':'Sample customer reviews'}" onscroll="reviewScroll(this)">${data.reviews.map(r=>`<article class="review-card"><div class="review-firstrow">${reviewStars(Number(r.rating))}${live?'':'<span class="review-sample-tag">SAMPLE</span>'}</div><div class="review-person"><strong>${reviewText(r.name)}</strong><span class="review-verified">${!live||r.verified?`<span class="verified-status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#00a86b"/><path d="m6 10 2.6 2.6L14 7" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${live?'Verified customer':'Verified customer (sample)'}</span>`:''}<span>${live?'Ordered ':'Example order: '}${reviewText(r.date)}</span></span></div><h3>${reviewText(r.title)}</h3><p>${reviewText(r.text)}</p></article>`).join('')}</div><div class="review-controls"><button class="arrow" aria-label="Previous reviews" onclick="moveReviews(-1)">‹</button><div class="review-progress" aria-hidden="true"><span id="review-progress"></span></div><button class="arrow" aria-label="Next reviews" onclick="moveReviews(1)">›</button></div>`:`<div class="review-empty"><a class="btn" href="${reviewText(data.url)}" target="_blank" rel="noopener noreferrer">Read customer reviews ↗</a></div>`}
- <div class="review-footer">${reviewStars(data.score)}<strong>${data.score.toFixed(1)}</strong><span>${live?'Trustpilot':'Trustpilot styling · Sample'}</span></div></section>`
+ const live=hasReviewProfile();if(!live&&!DESIGN_PREVIEW)return '<section id="reviews" class="review-section"><div class="review-heading"><h2>Customer reviews</h2><p>No published customer reviews yet.</p></div></section>'
+ const data=live?reviewProfile:previewReviewData
+ return `<section id="reviews" class="review-section"><div class="review-heading"><small>${live?'AXIOM REVIEWS':'REVIEW LAYOUT PREVIEW'}</small><h2>Real customers, real reviews.</h2>${live?`<p>${data.count.toLocaleString('en-US')} reviews on Trustpilot</p>`:`<p>Fictional review content for design testing · ${data.count.toLocaleString('en-US')} preview reviews</p>`}</div>
+ ${data.reviews.length?`<div class="review-rail" id="review-rail" tabindex="0" aria-label="${live?'Customer reviews':'Preview customer reviews'}" onscroll="reviewScroll(this)">${data.reviews.map(r=>`<article class="review-card"><div class="review-firstrow">${reviewStars(Number(r.rating))}${live?'':'<span class="review-sample-tag">PREVIEW</span>'}</div><div class="review-person"><strong>${reviewText(r.name)}</strong><span class="review-verified">${!live||r.verified?`<span class="verified-status"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#00a86b"/><path d="m6 10 2.6 2.6L14 7" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>${live?'Verified customer':'Verified customer · Preview'}</span>`:''}<span>${live?'Ordered ':'Preview order: '}${reviewText(r.date)}</span></span></div><h3>${reviewText(r.title)}</h3><p>${reviewText(r.text)}</p></article>`).join('')}</div><div class="review-controls"><button class="arrow" aria-label="Previous reviews" onclick="moveReviews(-1)">‹</button><div class="review-progress" aria-hidden="true"><span id="review-progress"></span></div><button class="arrow" aria-label="Next reviews" onclick="moveReviews(1)">›</button></div>`:`<div class="review-empty"><a class="btn" href="${reviewText(data.url)}" target="_blank" rel="noopener noreferrer">Read customer reviews ↗</a></div>`}
+ <div class="review-footer">${reviewStars(data.score)}<strong>${data.score.toFixed(1)}</strong><span>${live?'Trustpilot':'Trustpilot styling · Preview'}</span></div></section>`
 }
 function bonusFor(q,sub=false){return sub?0:q===1?3:q>=2?2*q:0}
 function product(p){
@@ -767,8 +861,7 @@ function product(p){
  return `<div class="wrap"><div class="crumb"><a href="#">Home</a>　/　<a href="#catalog">Shop</a>　/　${p.name}</div>
  <div class="product"><div class="product-gallery">${visual(p)}<div class="product-picture-note"><a href="#contact">Request lot documentation →</a></div></div>
  <div class="buybox"><small class="bronze">Axiom Research / ${p.slug==='recon'?'Supplies':'Compounds'}</small><div class="titleprice"><h1>${p.name}</h1><div class="unitprice">${money(price(p))}<span>per unit</span></div></div>
- <div class="product-notice">${cartIcon('truck')} Free shipping on orders $150+ · Order by 3 PM ET for same-day dispatch</div>
- <p class="research-note">For laboratory research only. Not for human or veterinary use.</p>${reviewLink()}
+ ${reviewLink()}
  <div class="offer-head"><strong>Choose your bundle</strong><span id="offer-note">Included vials at $0</span></div>
  <div class="row choices">${[1,2,3].map(n=>`<button class="choice" data-n="${n}" onclick="units(${n})"><span class="bundle-art">${Array.from({length:n},()=>bottle(p)).join('')}</span><b class="bundle-name">Buy ${n}</b><span class="bundle-money" data-bundle-price>${money(price(p)*n)}</span><del class="bundle-value" data-bundle-value>${money(price(p)*(n+bonusFor(n)))}</del><span class="bundle-free" data-bundle-bonus>+${bonusFor(n)} FREE</span><span class="bundle-percent" data-bundle-percent>${Math.round(bonusFor(n)/(n+bonusFor(n))*100)}% savings</span></button>`).join('')}</div>
  <div class="quantity-line"><b style="font-size:13px">Paid quantity</b><div class="row qty"><button aria-label="Decrease" onclick="units(+$('units').value-1)">−</button><input type="number" id="units" value="2" min="1" max="999" aria-label="Quantity" oninput="update()" onchange="units(+this.value)"><button aria-label="Increase" onclick="units(+$('units').value+1)">+</button></div></div>
@@ -777,7 +870,7 @@ function product(p){
  <label class="plan"><input type="radio" name="plan" id="monthly" onchange="update()"><span class="plan-text">Subscribe & save <span class="saving">20%</span><span class="muted">20% off paid units · Monthly until canceled</span></span><b class="plan-amount" id="sub-price"></b></label>
  <button id="add" class="btn buy full" onclick="add('${p.slug}',+$('units').value,$('monthly').checked)"></button>
  <div class="product-shipline" id="product-shipline"></div><div class="service-list"><div class="service-item">${cartIcon('truck')}<div><b>Same-day dispatch</b><span>Order before 3 PM Eastern · Free shipping $150+</span></div></div><div class="service-item">${cartIcon('check')}<div><b>90-day satisfaction guarantee</b><span>Contact our team for assistance with your order.</span></div></div><div class="service-item">${cartIcon('bag')}<div><b>Lot documentation</b><span>Request details for your compound and lot.</span></div><a href="#contact">Request →</a></div></div>
- <details><summary>Product documentation</summary><p>For ${p.name}, match the lot number to its certificate of analysis. <a href="#contact"><u>Contact Axiom</u></a></p></details>
+ <p class="research-note below-buy">For laboratory research only. Not for human or veterinary use.</p><details><summary>Product documentation</summary><p>For ${p.name}, match the lot number to its certificate of analysis. <a href="#contact"><u>Contact Axiom</u></a></p></details>
  <details><summary>Shipping & guarantee</summary><p>Same-day shipping before 3 PM Eastern. Free shipping on orders $150 and above. Contact us with your order number for review under the 90-day satisfaction guarantee.</p></details></div></div>
  ${rail('More from the catalog',items.slice(i+1).concat(items.slice(0,i)).slice(0,8))}${reviewsSection()}${shipping()}${faq}</div>`
 }
@@ -863,6 +956,8 @@ function route(){
  document.title=(p?p.name:hash.slice(1)||'Research')+' | Axiom Research'
  if(p)update()
  if(hash==='#catalog')filterItems()
+ $('design-notice').hidden=!DESIGN_PREVIEW
+ animateMetrics()
  tick()
  window.scrollTo({top:0,behavior:'instant'})
  if(['#faq','#reports'].includes(hash))$(hash.slice(1)).scrollIntoView()
