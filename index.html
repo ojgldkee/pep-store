@@ -97,105 +97,311 @@ section{padding:26px 0}
 .panel h2{font-size:30px}
 .bar{font-size:11px}
 }
+
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:#fcfcfb;letter-spacing:-.015em}
+.wrap{width:min(1200px,92%)}
+header{height:74px}
+header .btn{padding:11px 18px;gap:9px}
+.bar{background:#101113;color:#f5d899;letter-spacing:.02em}
+nav a:hover, .bronze{color:#906414}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h1{font-size:clamp(43px,5vw,74px)}
+h2{font-size:clamp(32px,3.4vw,48px)}
+.btn{border-radius:12px;transition:.25s;min-height:45px}
+.btn:hover:enabled,a.btn:hover{opacity:1;transform:translateY(-2px);box-shadow:0 8px 20px #12121220}
+.gold{background:linear-gradient(115deg,#e1ae48,#ffe8af,#e7b854,#ffe8af);background-size:230%;animation:glint 7s infinite alternate}
+@keyframes glint{to{background-position:100%}}
+@keyframes drift{50%{translate:0 -10px}}
+@keyframes roll{to{transform:translateX(-50%)}}
+@keyframes arrive{from{opacity:0;transform:translateY(16px)}}
+@keyframes slide{from{transform:translateX(100%)}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes scan{50%{top:85%}}
+main{animation:arrive .45s ease-out}
+.banner,.night{background:radial-gradient(ellipse at 78% 88%,#86632c 0,transparent 34%),radial-gradient(ellipse at 82% 12%,#48371d,transparent 45%),#0d0e10;color:white;position:relative;overflow:hidden;border-radius:26px}
+.banner{padding:5% 5% 7%;min-height:440px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.banner p,.night p{color:#e1ddd4;max-width:440px;font-size:17px}
+.banner h1 em,.night em{font-style:normal;color:var(--gold)}
+.ghost{border:1px solid #ffffff60;background:#ffffff0d}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.art{display:flex;justify-content:center;align-items:center;position:relative;isolation:isolate;min-width:0}
+.art:before,.art:after{content:'';position:absolute;inset:5% 8%;border:1px solid #ffdf9566;border-radius:50%;transform:rotate(-23deg) scale(1.28,.56);z-index:-1;box-shadow:0 0 28px #ffdc771c}
+.art:after{transform:rotate(18deg) scale(1.28,.57)}
+.art svg{width:42%;flex:none;margin:0 -6%;animation:drift 5s ease-in-out infinite;filter:drop-shadow(0 18px 16px #0006)}
+.art svg:first-of-type{rotate:-11deg;scale:.86;animation-delay:-2s}
+.art svg:nth-of-type(2){z-index:1}
+.art svg:last-child{rotate:11deg;scale:.86;animation-delay:-3s}
+.sparks{position:absolute;inset:-25%;background:radial-gradient(circle,#ffdfa4 1px,transparent 2px) 0 0/103px 137px,radial-gradient(circle,#ffc867 1px,transparent 1.5px) 0 0/74px 51px;animation:spin 110s linear infinite;opacity:.44;z-index:-1}
+.perks{position:relative;width:94%;margin:-38px auto 0;background:white;border:1px solid #eeeae2;box-shadow:0 14px 40px #3426050e;border-radius:18px;display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}
+.perks div{padding:0 14px;text-align:center;border-right:1px solid #eee;font-size:18px;font-weight:750}
+.perks span,.muted{display:block;font-size:13px;color:#696862;font-weight:400}
+section{border:0;padding:58px 0}
+.grid,.rail{gap:18px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px 0 25px}
+.card{display:flex;flex-direction:column;scroll-snap-align:start;background:white;border-radius:18px;box-shadow:0 6px 16px #24201508;min-width:0}
+.card a{flex:1}
+.card a:hover{opacity:1}
+.card .btn{margin:0 14px 14px;padding:10px;gap:8px;font-size:14px}
+.visual{background:radial-gradient(ellipse at 50% 30%,white,transparent 65%),linear-gradient(160deg,var(--tint),#fff9ed 76%,var(--tint) 76.3%,#fff);position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:1.12}
+.visual svg{width:49%;transition:.45s;filter:drop-shadow(0 10px 9px #301e111c)}
+.card:hover svg{transform:translateY(-5px) scale(1.08)}
+.visual small{position:absolute;top:12px;left:12px;background:#ffffffce;padding:4px 8px;border-radius:6px;font-size:9px;letter-spacing:.06em}
+.info{padding:16px}
+.info h3{font-size:20px;line-height:1.13;margin-bottom:6px;overflow-wrap:anywhere}
+.arrow{width:42px;height:42px;border:1px solid #ddd;background:white;border-radius:50%;font-size:20px}
+.ticker{overflow:hidden;background:#131312;color:#edd6a1;padding:17px 0}
+.ticker div{display:flex;width:max-content;animation:roll 40s linear infinite}
+.ticker span{white-space:nowrap;letter-spacing:.14em;font-size:12px;font-weight:bold}
+.ticker:hover div{animation-play-state:paused}
+.split,.product{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:6%}
+.night{margin:64px auto}
+.paper{width:90%;max-width:360px;position:relative;margin:auto;background:white;color:#181818;border-radius:14px;padding:26px;rotate:4deg;box-shadow:-12px 12px #e2ca93,-22px 22px #fff3;animation:drift 6s infinite}
+.paper:after{content:'';position:absolute;top:12%;left:-4%;width:108%;height:2px;background:#eabc52;box-shadow:0 0 16px #f2c155;animation:scan 5s infinite}
+.paper div{padding:14px 0;border-bottom:1px dashed #ccc}
+.clock{font-weight:800;font-size:clamp(32px,4vw,58px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.soft{background:linear-gradient(120deg,#f9f2df,#fff);border:1px solid #ebdfc2;border-radius:24px}
+details{background:white;border:1px solid #eae8e3;padding:19px;border-radius:12px;margin:10px 0}
+summary{list-style:none}
+summary:after{content:'+';float:right}
+details[open] summary:after{content:'−'}
+details[open] p{animation:arrive .3s;margin-bottom:0}
+.product{padding:0;align-items:start;gap:5%;margin-bottom:56px}
+.product .visual{aspect-ratio:1;border-radius:24px}
+.product .visual svg{width:56%;animation:drift 6s infinite}
+.product h1{font-size:clamp(38px,4vw,60px);overflow-wrap:anywhere}
+.crumb{padding:26px 0;font-size:14px;color:#625f56}
+.choice{background:white;border-radius:12px;padding:16px 4px}
+.choice.active,.plan:has(:checked){background:#fff8e8;border:1px solid #b58b33;box-shadow:inset 0 0 0 1px #b58b33}
+.plan{border:1px solid #ddd;display:flex;align-items:center;gap:10px;padding:15px;border-radius:12px;background:white;font-weight:600;margin:9px 0}
+.plan input{width:auto;accent-color:#151515}
+.full{width:100%}
+.buy{font-size:18px;margin:14px 0 8px;min-height:58px}
+.qty{gap:4px}
+.qty button{min-width:38px;background:white}
+.qty input{width:66px}
+.drawer[open]{animation:slide .34s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;padding:0!important}
+.drawer>div{padding:20px 24px}
+.drawer .basket{overflow:auto;flex:auto;min-height:135px;background:#faf9f6}
+.drawer .foot{border-top:1px solid #eee}
+.drawer .line{display:grid;grid-template-columns:82px 1fr;gap:14px;align-items:center}
+.line .visual{border-radius:10px;aspect-ratio:.72}
+.line .visual svg{width:82%}
+.line small{display:none}
+.line .row{margin-top:8px;gap:8px}
+.line button{text-decoration:none}
+.line .qty button{padding:6px}
+.drawer .check{font-size:14px}
+.drawer .btn{margin-bottom:0}
+.drawer h2{margin:0}
+.drawer .spread{gap:8px}
+.form{max-width:650px;margin:40px auto;padding:5%;box-shadow:0 12px 46px #2418000c;border:1px solid #eee;background:white;border-radius:22px}
+@media(max-width:960px){
+.rail{grid-auto-columns:32%}
+.perks div{font-size:15px}
+.split{padding:4%}
+.product .row{gap:6px}
+}
+@media(max-width:760px){
+header{height:auto}
+.banner,.split,.product{grid-template-columns:100%;gap:24px}
+.banner{padding:32px 6% 54px;border-radius:18px}
+.art{width:88%;margin:auto}
+.banner p{font-size:15px}
+.actions .btn{padding:12px;font-size:13px;gap:6px}
+.perks{grid-template-columns:1fr 1fr;gap:18px 0;padding:16px 0}
+.perks div{padding:0 5px;font-size:14px}
+.perks span{font-size:11px}
+.rail{grid-auto-columns:45%;gap:10px}
+.grid{gap:10px}
+.visual{aspect-ratio:.9}
+.visual svg{width:64%}
+.visual small{font-size:8px;left:6px;top:6px}
+.info{padding:12px 10px}
+.info h3{font-size:16px}
+.card .btn{margin:0 8px 8px;font-size:12px}
+.split{padding:26px 18px}
+.night{margin:32px auto}
+.paper{margin:12px auto 22px}
+.product .visual{aspect-ratio:1.35}
+.product .visual svg{width:43%}
+section{padding:32px 0}
+.drawer>div{padding:15px}
+.drawer .foot{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.drawer .line{grid-template-columns:62px 1fr}
+.railhead .row{gap:5px}
+.railhead h2{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.bar{font-size:10px}.product .choice .muted{font-size:12px}.product .choice{font-size:14px}.product .buy{padding-inline:6px;font-size:16px}.form{margin:24px auto}.drawer .foot{font-size:14px}}
+@media(max-height:650px){.drawer[open]{display:block}.drawer .basket{overflow:visible}}
+.art svg{min-width:0}
 </style>
 <body>
-<div class="bar">Free shipping on every order · <span id="timer"></span></div>
+<div class="bar">Preview · Free shipping · <span id="timer"></span></div>
 <header class="wrap"><a class="logo" href="#">AXIOM</a><nav><a href="#catalog">Shop</a><a href="#plans">Subscriptions</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></nav><button class="btn" onclick="openCart()">Cart (<span id="count">0</span>)</button></header>
-<main>
-<div class="hero"><div class="wrap"><div><span class="tag">Preview · Family owned &nbsp; / &nbsp; Research use only</span>
-<h1>Research<br>compounds<strong>.</strong></h1>
-<p>Explore the Axiom catalog by compound name. Orders placed before 3 PM Eastern ship the same day.</p>
-<a class="btn gold" href="#catalog">Browse compounds &nbsp; →</a></div><div class="stage" id="art" aria-hidden="true"></div></div></div>
-<div class="wrap">
-<section id="catalog"><div class="spread"><h2>Compound catalog</h2><input id="search" type="search" aria-label="Search compounds" placeholder="Search by name or abbreviation"></div>
-<small id="status">Preview · Sample prices and packaging</small><div class="grid" id="products"></div></section>
-<section id="faq"><h2>Frequently asked questions</h2>
-<details><summary>Who can order?</summary><p>Qualified researchers aged 21 or older. Products are for laboratory research only and are excluded from human and veterinary use.</p></details>
-<details><summary>When will my order ship?</summary><p>Shipping is free. The daily dispatch cutoff is 3 PM Eastern. Orders placed after the cutoff ship the next day.</p></details>
-<details><summary>How do I request a certificate of analysis?</summary><p>Include the compound name and lot number in your <a href="#contact"><u>document request</u></a> so our team can identify the relevant batch.</p></details>
-<details><summary>How does the 90-day satisfaction guarantee work?</summary><p>Contact us within 90 days of delivery with your order number and a description of your concern for review.</p></details>
-</section></div></main>
-<footer><div class="wrap"><a class="logo" href="#">AXIOM</a><p>For laboratory research only. Not for human or veterinary use.</p><button onclick="verify()">Researcher agreement</button></div></footer>
+<main id="main"></main>
+<footer><div class="wrap"><a class="logo" href="#">AXIOM</a><p>For laboratory research only. Not for human or veterinary use.</p><div class="actions"><a href="#catalog">Products</a><a href="#reports">Documentation</a><a href="#contact">Contact</a><button onclick="verify()">Researcher agreement</button></div></div></footer>
 <dialog id="gate" aria-labelledby="verifyTitle"><div class="panel"><div class="logo">AXIOM</div><h2 id="verifyTitle">Researcher verification</h2><p>Our catalog is restricted to qualified laboratory researchers.</p>
 <form id="agreement"><label class="check"><input required type="checkbox">I am at least 21 years old.</label><label class="check"><input required type="checkbox">I am a qualified researcher purchasing exclusively for laboratory research. No human or veterinary use.</label>
 <button class="btn gold">Enter Axiom →</button></form><button class="exit" id="leave">Not a researcher? Exit</button></div></dialog>
 <dialog id="modal" aria-labelledby="title"></dialog>
 <script>
+
 let memory
 try {memory=window.sessionStorage;memory.setItem('preview','yes')} catch {memory={removeItem(k){delete this[k]}}}
 const $=id=>document.getElementById(id), modal=$('modal'),gate=$('gate')
 const money=n=>'$'+(n/100).toFixed(2)
-const vial=name=>'<div class="vial"><div class="label"><b>AXIOM</b><i>'+name+'</i><span>RESEARCH USE ONLY</span></div></div>'
-$('art').innerHTML=['GHK-Cu','NAD+','KPV'].map(vial).join('')
 function verify(){memory.removeItem('verified');$('agreement').reset();gate.showModal()}
 gate.oncancel=e=>e.preventDefault()
 $('leave').onclick=()=>{memory.removeItem('verified');location.replace('about:blank')}
 $('agreement').onsubmit=e=>{e.preventDefault();memory.verified='yes';gate.close();route()}
 if(!memory.verified)verify()
-function tick(){
- const [h,m,s]=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hourCycle:'h23'}).split(':').map(Number)
- let left=54000-h*3600-m*60-s
- $('timer').textContent=left<=0?'Next dispatch tomorrow': 'Ships today if ordered in '+[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(v=>String(v).padStart(2,'0')).join(':')
-}
-tick();setInterval(tick,1000)
 let items=[],cart=JSON.parse(memory.cart||'[]'),protect=false
 function save(){memory.cart=JSON.stringify(cart);$('count').textContent=cart.reduce((n,l)=>n+l.q,0)}
 save()
-function render(){
+items=[{"name":"GLP-3 RT","slug":"glp-3-rt","price":98},{"name":"GLP-2 TZ","slug":"glp-2-tz","price":78},{"name":"GLP-1 SG","slug":"glp-1-sg","price":64},{"name":"GHK-Cu","slug":"ghk-cu","price":36},{"name":"BPC-157","slug":"bpc-157","price":52},{"name":"TB-500","slug":"tb-500","price":64},{"name":"NAD+","slug":"nad","price":69},{"name":"GLOW","slug":"glow","price":72},{"name":"Tesamorelin","slug":"tesamorelin","price":76},{"name":"Ipamorelin","slug":"ipamorelin","price":32},{"name":"CJC-1295","slug":"cjc-1295","price":56},{"name":"MOTS-c","slug":"mots-c","price":44},{"name":"KPV","slug":"kpv","price":52},{"name":"Semax","slug":"semax","price":38},{"name":"Selank","slug":"selank","price":36},{"name":"Epithalon","slug":"epithalon","price":34},{"name":"AOD-9604","slug":"aod-9604","price":40},{"name":"AX-Repair","slug":"ax-repair","price":68},{"name":"Reconstitution Solution","slug":"recon","price":14.95}]
+const faq="<section id=\"faq\"><h2>Frequently asked questions</h2>\n<details><summary>Who can order?</summary><p>Qualified researchers aged 21 or older. Products are for laboratory research only and are excluded from human and veterinary use.</p></details>\n<details><summary>When will my order ship?</summary><p>Shipping is free. The daily dispatch cutoff is 3 PM Eastern. Orders placed after the cutoff ship the next day.</p></details>\n<details><summary>How do I request a certificate of analysis?</summary><p>Include the compound name and lot number in your <a href=\"#contact\"><u>document request</u></a> so our team can identify the relevant batch.</p></details>\n<details><summary>How does the 90-day satisfaction guarantee work?</summary><p>Contact us within 90 days of delivery with your order number and a description of your concern for review.</p></details>\n</section>"
+let serial=0
+const palette=[['#e9d4a3','#f4c46a'],['#d2dfec','#aecbfa'],['#e2d5ee','#cfb8fa'],['#c7e4df','#85e2d5'],['#f0d6c8','#ffc9b0']]
+const bySlug=s=>items.find(p=>p.slug===s)
+const price=p=>Math.round(p.price*100)
+const color=p=>palette[items.indexOf(p)%5]
+function bottle(p){
+ const id='v'+serial++,tone=color(p)[1]
+ const grad=(n,colors)=>`<linearGradient id="${id+n}">${colors.split(' ').map((c,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="#${c}"/>`).join('')}</linearGradient>`
+ const fill=n=>`url(#${id+n})`
+ return `<svg viewBox="0 0 180 272" aria-hidden="true"><defs>
+ ${grad('glass','6a6560 fff e3e1da ffffff bab8b4 fafafa 909090 fff 6a6259')}
+ ${grad('metal','50330b e5a83b ffe5a0 fff3c1 d59731 946321 ffd77a 674514')}
+ ${grad('label','090909 323336 1a1a1b 101011 060606 212123 080808')}
+ </defs>
+ <ellipse cx="90" cy="252" rx="72" ry="8" opacity=".14"/>
+ <path d="M47 44H133V75Q133 80 149 91Q158 98 158 112V233Q158 252 139 252H41Q22 252 22 233V112Q22 98 31 91Q47 80 47 75Z" fill="${fill('glass')}" stroke="#756d60"/>
+ <rect x="50" y="53" width="80" height="22" rx="8" fill="#0e0e10" opacity=".72"/>
+ <path d="M33 99Q90 89 147 99M47 79Q90 84 133 79" stroke="#fff" stroke-width="3" fill="none"/>
+ <rect x="36" y="21" width="108" height="38" rx="7" fill="${fill('glass')}" stroke="#625548"/>
+ <rect x="32" y="10" width="116" height="25" rx="6" fill="${fill('metal')}"/>
+ <ellipse cx="90" cy="12" rx="56" ry="4" fill="#eabc68" stroke="#fff1c9"/>
+ <path d="M30 222H150V232Q150 241 140 241H40Q30 241 30 232Z" fill="white" opacity=".85"/>
+ <rect x="21" y="106" width="138" height="118" rx="3" fill="${fill('label')}"/>
+ <path d="M22 109H158M22 220H158" stroke="${tone}" stroke-width="3"/>
+ <g fill="white" text-anchor="middle" font-family="Arial" font-weight="bold">
+ <text x="90" y="139" font-size="18" letter-spacing="3">AXIOM</text>
+ <text x="90" y="153" font-size="6" letter-spacing="3">RESEARCH</text>
+ <text x="90" y="184" font-size="${p.name.length>12?9:p.name.length>8?15:20}" fill="${tone}">${p.name}</text>
+ <text x="90" y="206" font-size="6.5" letter-spacing="1">RESEARCH USE ONLY</text></g></svg>`
+}
+const visual=p=>`<div class="visual" style="--tint:${color(p)[0]}">${bottle(p)}<small>Research use only</small></div>`
+const link=p=>'#p-'+p.slug
+const card=p=>`<article class="card"><a href="${link(p)}">${visual(p)}<div class="info"><h3>${p.name}</h3><b>${money(price(p))}</b> <span class="muted">per unit</span></div></a><button class="btn" onclick="add('${p.slug}',1,false)">＋ Add to cart</button></article>`
+const rail=(title,list)=>`<section><div class="spread railhead"><h2>${title}</h2><div class="row"><button class="arrow" aria-label="Previous products" onclick="move(-1)">←</button><button class="arrow" aria-label="Next products" onclick="move(1)">→</button></div></div><div id="rail" class="rail">${list.map(card).join('')}</div><center><a class="btn" href="#catalog">View all ${items.length} products →</a></center></section>`
+function move(d){
+ const r=$('rail')
+ r.scrollTo({left:d>0&&r.scrollLeft+r.clientWidth>=r.scrollWidth-2?0:d<0&&!r.scrollLeft?r.scrollWidth:r.scrollLeft+d*r.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+const shipping=()=>`<section class="split soft"><div><small class="bronze">Dispatch schedule</small><h2>Same-day shipping.</h2><p>Free on every order. The daily cutoff is 3 PM Eastern.</p></div><div><small id="cutoff"></small><div class="clock" id="clock"></div><span class="muted">Hours &nbsp; / &nbsp; Minutes &nbsp; / &nbsp; Seconds</span></div></section>`
+function tick(){
+ const [h,m,s]=new Date().toLocaleTimeString('en-GB',{timeZone:'America/New_York',hourCycle:'h23'}).split(':').map(Number)
+ const left=54000-h*3600-m*60-s
+ const display=[Math.floor(left/3600),Math.floor(left/60)%60,left%60].map(v=>String(v).padStart(2,'0')).join(' : ')
+ $('timer').textContent=left<=0?'Next dispatch tomorrow':'Same-day cutoff in '+display
+ if($('clock')){$('clock').textContent=left>0?display:'3 PM ET';$('cutoff').textContent=left>0?'Time until cutoff':'Next cutoff tomorrow';$('clock').nextElementSibling.hidden=left<=0;$('clock').nextElementSibling.style.display=left<=0?'none':'block'}
+}
+function home(){
+ const strip='FREE SHIPPING ON EVERY ORDER　 ✦　 FAMILY OWNED　 ✦　 90-DAY SATISFACTION GUARANTEE　 ✦　 RESEARCH USE ONLY　 ✦　 '
+ return `<div class="wrap"><div class="banner"><div><small class="tag">Axiom Research &nbsp; / &nbsp; Laboratory use only</small><h1>Research<br><em>compounds.</em></h1><p>Explore all 19 catalog entries, compare prices and find documentation for your lot.</p><div class="actions"><a class="btn gold" href="#catalog">Shop catalog →</a><a class="btn ghost" href="#reports">Lot documents</a></div></div>
+ <div class="art"><div class="sparks"></div>${[items[3],items[0],items[6]].map(bottle).join('')}</div></div>
+ <div class="perks"><div>Free shipping<span>Every order</span></div><div>3 PM Eastern<span>Daily dispatch cutoff</span></div><div>90 days<span>Satisfaction guarantee</span></div><div>Save 20%<span>Monthly subscriptions</span></div></div>
+ ${rail('Featured compounds',items.slice(0,8))}</div>
+ <div class="ticker" aria-hidden="true"><div><span>${strip.repeat(3)}</span><span>${strip.repeat(3)}</span></div></div>
+ <div class="wrap"><section class="night split" id="reports"><div><small class="tag">Lot documentation</small><h2>Check the label.<br><em>Match the lot.</em></h2><p>Find the lot number on your vial. Include it with the compound name when requesting a certificate of analysis.</p><a class="btn gold" href="#contact">Request a certificate →</a></div><div class="paper"><small>AXIOM / Document guide</small><h3>Certificate checklist</h3><div>01　 Compound name</div><div>02　 Lot number</div><div>03　 Test date</div><div>04　 Laboratory results</div></div></section>
+ ${shipping()}${faq}</div>`
+}
+function shop(){
+ return `<div class="wrap"><section><small class="bronze">Axiom / Shop</small><h1>All products</h1><div class="spread"><input id="search" type="search" placeholder="Search products" aria-label="Search products" oninput="filterItems()"><select id="sort" aria-label="Sort by" onchange="filterItems()" style="padding:14px;border:1px solid #ddd;border-radius:8px"><option>Featured</option><option>Price ↑</option><option>Price ↓</option><option>A–Z</option></select></div><p id="results"></p><div class="grid" id="products"></div></section></div>`
+}
+function filterItems(){
  const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
- $('products').innerHTML=items.filter(p=>clean(p.name+(p.slug==='glp-3-rt'?' reta':'')).includes(clean($('search').value))).map(p=>'<a class="card" href="#p-'+p.slug+'"><div class="pic"><small>Research use only</small>'+vial(p.name.length>11?'AX':p.name)+'</div><div class="spread"><h3>'+p.name+'</h3>'+money(p.price*100)+'</div></a>').join('')||'No matching compounds. Try another name.'
+ const list=items.filter(p=>clean(p.name+(p.slug==='glp-3-rt'?' reta':'')).includes(clean($('search').value)))
+ const sort=$('sort').selectedIndex
+ if(sort)list.sort((a,b)=>sort===3?a.name.localeCompare(b.name):(a.price-b.price)*(sort===1?1:-1))
+ $('results').textContent=list.length+' results · Sample pricing'
+ $('products').innerHTML=list.map(card).join('')||'No matches. Try a different product name.'
 }
-$('search').oninput=render
-function closePanel(){modal.close();if(/^#(plans|contact|p-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search+'#catalog')}
-modal.oncancel=e=>{e.preventDefault();closePanel()}
-function panel(title,html,drawer=false){
- modal.className=drawer?'drawer':''
- modal.innerHTML='<div class="spread"><h2 id="title">'+title+'</h2><button style="font-size:28px" aria-label="Close" onclick="closePanel()">×</button></div>'+html
+function product(p){
+ const i=items.indexOf(p)
+ return `<div class="wrap"><div class="crumb"><a href="#">Home</a>　/　<a href="#catalog">Shop</a>　/　${p.name}</div>
+ <div class="product"><div>${visual(p)}<p class="muted">Illustrative packaging · Catalog ID AX-${String(i+1).padStart(3,'0')}</p></div>
+ <div><small class="bronze">Axiom Research / ${p.slug==='recon'?'Supplies':'Compounds'}</small><h1>${p.name}</h1>
+ <h3>${money(price(p))} <span style="font-weight:400;font-size:15px">per unit</span></h3>
+ <p>For laboratory research only. Not for human or veterinary use.</p>
+ <div class="row">${[1,2,3].map(n=>`<button class="choice" data-n="${n}" onclick="units(${n})">Buy ${n}<span class="muted">${money(price(p)*n)}</span></button>`).join('')}</div>
+ <div class="spread" style="margin:18px 0"><b>Quantity</b><div class="row qty"><button aria-label="Decrease" onclick="units(+$('units').value-1)">−</button><input type="number" id="units" value="2" min="1" max="999" aria-label="Quantity" oninput="update()" onchange="units(+this.value)"><button aria-label="Increase" onclick="units(+$('units').value+1)">+</button></div></div>
+ <label class="plan"><input type="radio" name="plan" checked onchange="update()">One-time purchase</label>
+ <label class="plan"><input type="radio" name="plan" id="monthly" onchange="update()"><span>Subscribe & save 20%<span class="muted">Same quantity every month until canceled</span></span></label>
+ <button id="add" class="btn gold buy full" onclick="add('${p.slug}',+$('units').value,$('monthly').checked)"></button>
+ <center class="muted">Free shipping included · Preview only</center>
+ <details><summary>Product documentation</summary><p>For ${p.name}, match the lot number to its certificate of analysis. Lot details and fill quantity are pending confirmation. <a href="#contact"><u>Contact Axiom</u></a></p></details>
+ <details><summary>Shipping & guarantee</summary><p>Same-day shipping before 3 PM Eastern. Contact us with your order number for a review under the 90-day satisfaction guarantee.</p></details></div></div>
+ ${shipping()}${rail('More from the catalog',items.slice(i+1).concat(items.slice(0,i)).slice(0,8))}${faq}</div>`
+}
+function units(n){$('units').value=Math.max(1,Math.min(999,Math.round(n)||1));update()}
+function update(){
+ const q=+$('units').value,p=bySlug(location.hash.slice(3)),sub=$('monthly').checked
+ document.querySelectorAll('.choice').forEach(b=>{b.classList.toggle('active',+b.dataset.n===q);b.setAttribute('aria-pressed',String(+b.dataset.n===q));b.querySelector('span').textContent=money(Math.round(price(p)*b.dataset.n*(sub?.8:1)))})
+ $('add').disabled=!Number.isInteger(q)||q<1||q>999
+ $('add').textContent=$('add').disabled?'Enter a whole quantity from 1 to 999':'Add to cart · '+money(Math.round(price(p)*q*(sub?.8:1)))+(sub?' / month':'')
+}
+function add(slug,q,sub){
+ if(!bySlug(slug)||!Number.isInteger(q)||q<1||q>999)return
+ const line=cart.find(l=>l.slug===slug&&l.sub===sub)
+ if(line)line.q+=q
+ else cart.push({slug,q,sub})
+ save();openCart(true)
+}
+function adjust(i,d){
+ if(!d)cart.splice(i,1)
+ else cart[i].q=Math.max(1,cart[i].q+d)
+ if(!cart.length)protect=false
+ save();openCart()
+}
+function openCart(added=false){
+ let total=0,discount=0,recurring=0
+ const rows=cart.map((l,i)=>{
+ const p=bySlug(l.slug),value=price(p)*l.q,off=l.sub?Math.round(value*.2):0
+ total+=value;discount+=off;if(l.sub)recurring+=value-off
+ return `<div class="line">${visual(p)}<div><div class="spread"><b>${p.name}</b><b>${money(value-off)}</b></div><span class="muted">${l.sub?'Monthly · 20% saved':'One time'}</span>
+ <div class="spread"><div class="row qty"><button ${l.q===1?'disabled':''} aria-label="Decrease ${p.name}" onclick="adjust(${i},-1)">−</button>${l.q}<button aria-label="Increase ${p.name}" onclick="adjust(${i},1)">+</button></div><button onclick="adjust(${i},0)">Remove</button></div></div></div>`
+ }).join('')
+ modal.className='drawer'
+ const y=$('basket')?.scrollTop||0
+ modal.innerHTML=`<div class="spread"><h2 id="title">Your cart (${cart.reduce((s,l)=>s+l.q,0)})</h2><button aria-label="Close cart" style="font-size:28px" onclick="modal.close()">×</button></div>
+ <div class="basket" id="basket">${rows?`<b class="bronze">${added?'✓ Added to cart · ':''}Free shipping included</b>${rows}`:'<h3>Your cart is empty</h3><p>Browse all 19 products in the catalog.</p><a class="btn" href="#catalog" onclick="modal.close()">Explore products →</a>'}</div>
+ ${!rows?'':`<div class="foot"><label class="check"><input type="checkbox" ${protect?'checked':''} onchange="protect=this.checked;openCart()">Shipping protection · $4.95 one time</label>
+ <details><summary>Promo code</summary><input disabled placeholder="Unavailable in preview"></details>
+ <div class="spread">Subtotal<b>${money(total)}</b></div><div class="spread">Subscription discount<b>−${money(discount)}</b></div>
+ <div class="spread">Shipping<b>Free</b></div>${protect?'<div class="spread">Protection<b>$4.95</b></div>':''}
+ <div class="spread line" style="display:flex"><h3>Total today</h3><h3>${money(total-discount+(protect?495:0))}</h3></div>
+ ${recurring?`<span class="muted">Then ${money(recurring)} per month until canceled</span>`:''}
+ <button class="btn gold" onclick="modal.close()">Continue shopping →</button><center class="muted">Store preview · Checkout disconnected</center></div>`}`
  if(!modal.open)modal.showModal()
- modal.scrollTop=0
+ $('basket').scrollTop=added?0:y
 }
+modal.onclick=e=>{if(e.clientX<modal.getBoundingClientRect().left&&e.target===modal)modal.close()}
 function route(){
  if(gate.open)return
- const hash=location.hash
- if(hash==='#plans')return panel('Subscribe & save','<h3>20% off every month</h3><p>Select Subscribe & save on a product. Your full selected quantity repeats each month until canceled. One-time purchases are the default.</p><button class="btn" onclick="closePanel();location.hash=\'catalog\';$(\'catalog\').scrollIntoView()">Browse catalog →</button>')
- if(hash==='#contact')return panel('Contact Axiom','<form><label>Full name<input autocomplete="name" required></label><label>Email<input type="email" autocomplete="email" required></label><label>Subject<input required></label><label>Inquiry<textarea rows="4" required></textarea></label><label>Attach documents<input type="file" multiple accept=".pdf,.png,.jpg,.jpeg"></label><button disabled class="btn">Send inquiry</button><small>Preview only · Uploads and sending disabled</small></form>')
- const p=items.find(x=>'#p-'+x.slug===hash)
- if(!p){modal.close();return}
- panel(p.name,'<div class="pic">'+vial(p.name.length>11?'AX':p.name)+'</div><p>Research use only · '+money(p.price*100)+' per unit</p><div class="row">'+[1,2,3].map(n=>'<button class="choice" data-n="'+n+'">Buy '+n+'</button>').join('')+'</div><br><div class="spread"><b>Quantity</b><div class="row qty"><button id="minus" aria-label="Decrease">−</button><input id="units" aria-label="Quantity" type="number" min="1" max="999" value="2"><button id="plus" aria-label="Increase">+</button></div></div><label class="check"><input type="checkbox" id="monthly">Subscribe & save 20% monthly</label><small id="terms"></small><button class="btn gold" id="add"></button>')
- const input=$('units'),sub=$('monthly')
- function update(){
- const q=Number(input.value)
- modal.querySelectorAll('.choice').forEach(b=>{b.classList.toggle('active',+b.dataset.n===q);b.setAttribute('aria-pressed',String(+b.dataset.n===q))})
- $('add').disabled=!q||!input.validity.valid
- $('terms').textContent=sub.checked?q+' units each month until canceled':'One-time purchase'
- $('add').textContent='Add to cart · '+money(q*p.price*(sub.checked?80:100))+(sub.checked?' / month':'')
- }
- modal.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{input.value=b.dataset.n;update()})
- $('minus').onclick=()=>{input.stepDown();update()}
- $('plus').onclick=()=>{input.stepUp();update()}
- input.oninput=sub.onchange=update
- $('add').onclick=()=>{
- const match=cart.find(l=>l.slug===p.slug&&l.sub===sub.checked)
- if(match)match.q+=+input.value
- else cart.push({slug:p.slug,q:+input.value,sub:sub.checked})
- save();closePanel();openCart()
- }
- update()
-}
-function openCart(){
- let total=0,discount=0
- const rows=cart.map((l,i)=>{
- const p=items.find(x=>x.slug===l.slug)
- if(!p)return ''
- const value=p.price*100*l.q
- total+=value;if(l.sub)discount+=value*.2
- return '<div class="line"><div class="spread"><b>'+p.name+' × '+Number(l.q)+'</b>'+money(value)+'</div><div class="spread">'+(l.sub?'Monthly · 20% off':'One time')+'<button onclick="cart.splice('+i+',1);save();openCart()">Remove</button></div></div>'
- }).join('')
- if(!rows){protect=false;return panel('Your cart','<p>Your cart is empty.</p><button class="btn" onclick="closePanel();$(\'catalog\').scrollIntoView()">Explore catalog</button>',true)}
- panel('Your cart',rows+'<label class="check"><input id="protect" type="checkbox" '+(protect?'checked':'')+'>Shipping protection · $4.95</label><div class="row"><input placeholder="Promo code" aria-label="Promo code"><button disabled>Apply</button></div><p>Free shipping included</p><div class="spread">Subtotal <b>'+money(total)+'</b></div><div class="spread">Discount <b>−'+money(discount)+'</b></div><div class="spread line">Total today <b>'+money(total-discount+(protect?495:0))+'</b></div><button disabled class="btn">Proceed to checkout</button><small>Preview · Checkout and promo codes unavailable</small>',true)
- $('protect').onchange=e=>{protect=e.target.checked;openCart()}
+ modal.close()
+ const hash=location.hash,p=bySlug(hash.slice(3)),main=$('main')
+ const plans=`<div class="wrap"><section class="split night"><div><small class="tag">Monthly deliveries</small><h1>Subscribe &<br><em>save 20%.</em></h1><p>Choose a product, set your quantity and select monthly delivery. The same quantity repeats each month until canceled.</p><a class="btn gold" href="#catalog">Explore products →</a></div><div class="art">${[items[1],items[3],items[6]].map(bottle).join('')}</div></section>${faq}</div>`
+ const contact=`<div class="wrap"><div class="form"><small class="bronze">Research support</small><h2>Contact Axiom</h2><p>For certificate requests, include your product and lot number.</p><label>Full name<input autocomplete="name"></label><label>Email<input type="email" autocomplete="email"></label><label>Subject<input></label><label>Inquiry<textarea rows="4"></textarea></label><label>Attach documents<input type="file" multiple accept=".pdf,.jpg,.png,.jpeg"></label><button class="btn full" disabled>Send inquiry</button><p class="muted">Preview only. Files stay on this device and messages are not sent.</p></div></div>`
+ main.innerHTML=p?product(p):hash==='#catalog'?shop():hash==='#plans'?plans:hash==='#contact'?contact:home()
+ document.title=(p?p.name:hash.slice(1)||'Research')+' | Axiom Preview'
+ if(p)update()
+ if(hash==='#catalog')filterItems()
+ tick()
+ window.scrollTo({top:0,behavior:'instant'})
+ if(['#faq','#reports'].includes(hash))$(hash.slice(1)).scrollIntoView()
 }
 window.onhashchange=route
-items=[{"name":"GLP-3 RT","slug":"glp-3-rt","price":98},{"name":"GLP-2 TZ","slug":"glp-2-tz","price":78},{"name":"GLP-1 SG","slug":"glp-1-sg","price":64},{"name":"GHK-Cu","slug":"ghk-cu","price":36},{"name":"BPC-157","slug":"bpc-157","price":52},{"name":"TB-500","slug":"tb-500","price":64},{"name":"NAD+","slug":"nad","price":69},{"name":"GLOW","slug":"glow","price":72},{"name":"Tesamorelin","slug":"tesamorelin","price":76},{"name":"Ipamorelin","slug":"ipamorelin","price":32},{"name":"CJC-1295","slug":"cjc-1295","price":56},{"name":"MOTS-c","slug":"mots-c","price":44},{"name":"KPV","slug":"kpv","price":52},{"name":"Semax","slug":"semax","price":38},{"name":"Selank","slug":"selank","price":36},{"name":"Epithalon","slug":"epithalon","price":34},{"name":"AOD-9604","slug":"aod-9604","price":40},{"name":"AX-Repair","slug":"ax-repair","price":68},{"name":"Reconstitution Solution","slug":"recon","price":14.95}]
-render();route()
+setInterval(tick,1000);tick();route()
 </script></body></html>
