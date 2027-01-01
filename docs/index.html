@@ -235,6 +235,96 @@ section{padding:32px 0}
 @media(max-width:760px){.bar{font-size:10px}.product .choice .muted{font-size:12px}.product .choice{font-size:14px}.product .buy{padding-inline:6px;font-size:16px}.form{margin:24px auto}.drawer .foot{font-size:14px}}
 @media(max-height:650px){.drawer[open]{display:block}.drawer .basket{overflow:visible}}
 .art svg{min-width:0}
+
+/* Axiom cart drawer */
+#modal.drawer{width:min(460px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;overflow:hidden;color:#161719;background:#fff;box-shadow:-20px 0 70px #0b0b0b28;border:0;letter-spacing:-.014em}
+#modal.drawer::backdrop{background:#12121285;backdrop-filter:blur(2px)}
+#modal.drawer[open]{display:flex;flex-direction:column;padding:0!important;animation:axiomCartIn .34s cubic-bezier(.16,1,.3,1)}
+@keyframes axiomCartIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+#modal.drawer button:focus-visible,#modal.drawer input:focus-visible,#modal.drawer a:focus-visible{outline:2px solid #987023;outline-offset:3px}
+#modal.drawer .cart-head{display:flex;align-items:center;justify-content:space-between;flex:none;padding:18px 20px;border-bottom:1px solid #ece9e1;background:#fff}
+#modal.drawer #title{margin:0;font-size:23px;letter-spacing:-.04em;line-height:1.2;display:flex;align-items:center;gap:10px}
+#modal.drawer .cart-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;font-size:12px;letter-spacing:0;background:#f1dfb6;color:#54390e}
+#modal.drawer .cart-close{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #e8e6e1;border-radius:50%;background:#faf9f7}
+#modal.drawer .cart-close svg,#modal.drawer .cart-trash svg{width:18px;height:18px}
+#modal.drawer .cart-strip{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;background:linear-gradient(110deg,#171718,#353020);color:#f5d696;font-size:13px;font-weight:600;flex:none}
+#modal.drawer .cart-strip svg{width:17px;height:17px;flex:none}
+#modal.drawer .basket{background:#fff;flex:1 1 auto;min-height:0;overflow:auto;padding:6px 20px 18px;overscroll-behavior:contain}
+#modal.drawer .cart-item{display:grid;grid-template-columns:80px minmax(0,1fr);gap:13px;padding:16px 0;border-bottom:1px solid #eae8e4}
+#modal.drawer .cart-thumb .visual{height:102px;aspect-ratio:auto;border:1px solid #eee8db;border-radius:10px}
+#modal.drawer .cart-thumb .visual svg{width:68%;filter:drop-shadow(0 4px 4px #1c1c1829)}
+#modal.drawer .cart-thumb small{display:none}
+#modal.drawer .cart-item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+#modal.drawer .cart-name{font-size:15px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+#modal.drawer .cart-line-price{text-align:right;font-size:15px;font-weight:800;white-space:nowrap}
+#modal.drawer .cart-line-price del{display:block;color:#777;font-size:11px;font-weight:400}
+#modal.drawer .cart-plan{font-size:12px;color:#6f6d67;margin-top:4px}
+#modal.drawer .cart-saved{display:inline-flex;margin-top:4px;padding:3px 6px;background:#eaf5ec;color:#206641;border-radius:4px;font-weight:650;font-size:10px}
+#modal.drawer .cart-controls{display:flex;align-items:center;gap:12px;margin-top:12px}
+#modal.drawer .cart-stepper{display:flex;align-items:center;justify-content:space-between;width:109px;height:34px;border:1px solid #dedbd5;border-radius:8px;background:#fff;box-shadow:0 2px 4px #16161606;overflow:hidden}
+#modal.drawer .cart-stepper button{display:grid;place-items:center;width:34px;height:100%;font-size:17px;font-weight:400}
+#modal.drawer .cart-stepper button:hover:enabled{background:#f7efd9;opacity:1}
+#modal.drawer .cart-stepper span{min-width:24px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#modal.drawer .cart-trash{width:32px;height:34px;display:grid;place-items:center;color:#414141}
+#modal.drawer .cart-trash:hover{color:#9b3027}
+#modal.drawer .cart-shipping{padding:15px 0;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:11px;border-bottom:1px solid #ebe9e4}
+#modal.drawer .cart-ship-icon{height:54px;width:54px;display:grid;place-items:center;border-radius:11px;color:#f7d990;background:linear-gradient(145deg,#373128,#121212)}
+#modal.drawer .cart-ship-icon svg{width:31px;height:31px}
+#modal.drawer .cart-shipping strong{display:block;font-size:15px}
+#modal.drawer .cart-shipping small{color:#217345;font-size:12px;font-weight:550;letter-spacing:0;text-transform:none}
+#modal.drawer .cart-free{border-radius:99px;padding:6px 10px;background:#207744;color:white;font-size:11px;font-weight:800}
+#modal.drawer .cart-foot{flex:none;background:#fff;border-top:1px solid #dedbd5;box-shadow:0 -8px 28px #14141108;padding:14px 20px max(15px,env(safe-area-inset-bottom))}
+#modal.drawer .cart-protect{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;margin:0 0 12px;padding:12px;background:#faf7ee;border:1px solid #e5d8ba;border-radius:9px;cursor:pointer}
+#modal.drawer .cart-protect:has(input:checked){border-color:#b9944f;background:#fff9ed}
+#modal.drawer .protection-mark{display:grid;place-items:center;width:46px;height:46px;background:linear-gradient(135deg,#f9f0d6,#dfbf7b);border-radius:10px;box-shadow:inset 0 1px 2px #fff9}
+#modal.drawer .protection-mark svg{height:38px;width:38px}
+#modal.drawer .cart-protect-title{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;line-height:1.3;font-weight:750}
+#modal.drawer .cart-protect-title b{color:#79520d;white-space:nowrap}
+#modal.drawer .cart-protect p{margin:4px 0 0;color:#59554c;font-size:11px;line-height:1.4}
+#modal.drawer .cart-switch{appearance:none;flex:none;width:42px;height:24px;border:1px solid #bab7af;margin:0;padding:0;background:#d4d0c8;border-radius:99px;cursor:pointer;position:relative;transition:background .18s}
+#modal.drawer .cart-switch:before{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s}
+#modal.drawer .cart-switch:checked{background:#191919;border-color:#191919}
+#modal.drawer .cart-switch:checked:before{transform:translateX(18px)}
+#modal.drawer .cart-promo{display:flex;gap:8px;margin:0 0 13px}
+#modal.drawer .cart-promo input{min-width:0;min-height:37px;padding:8px 11px;border-radius:7px;border-color:#dedbd5;font-size:13px;background:#fff}
+#modal.drawer .cart-promo button{flex:none;padding:0 15px;border:1px solid #ddd8cf;border-radius:7px;font-size:12px;color:#3c3a36;background:#faf9f6}
+#modal.drawer .cart-summary{padding-top:10px;border-top:1px solid #ebe8e2;display:grid;gap:5px;font-size:13px}
+#modal.drawer .cart-summary .spread{gap:12px}
+#modal.drawer .cart-summary .discount{color:#206641;font-weight:650}
+#modal.drawer .cart-total{display:flex;align-items:center;justify-content:space-between;padding:9px 0 10px;gap:10px}
+#modal.drawer .cart-total strong:first-child{font-size:17px}
+#modal.drawer .cart-total strong:last-child{font-size:26px;letter-spacing:-.045em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#modal.drawer .cart-total small{font-size:12px;letter-spacing:0;color:#5f5b52;margin-left:4px}
+#modal.drawer .cart-recurring{margin:0 0 8px;font-size:12px;color:#6a665e}
+#modal.drawer .cart-cta{width:100%;background:#121212;color:white;border-radius:7px;min-height:51px;font-size:14px;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:12px}
+#modal.drawer .cart-cta svg{width:17px;height:17px}
+#modal.drawer .cart-cta:disabled{opacity:.68;cursor:default}
+#modal.drawer .cart-return{display:block;text-align:center;margin:9px auto;font-size:12px;text-decoration:underline;text-underline-offset:3px;color:#4d4a43}
+#modal.drawer .cart-payments{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px}
+#modal.drawer .cart-payment{display:grid;place-items:center;width:40px;height:25px;padding:2px;background:#fff;border:1px solid #e4e2dd;border-radius:4px;box-shadow:0 1px 2px #14141408}
+#modal.drawer .cart-payment svg{width:100%;height:100%}
+#modal.drawer .cart-empty{min-height:240px;display:grid;place-content:center;justify-items:center;text-align:center;padding:25px 20px}
+#modal.drawer .cart-empty h3{margin:12px 0 0}
+#modal.drawer .cart-empty p{margin:8px 0 18px;font-size:13px}
+#modal.drawer .cart-empty svg{width:46px;height:46px;color:#b08b44}
+@media(max-width:480px){
+#modal.drawer{width:100vw}
+#modal.drawer .cart-head{padding:14px 16px}
+#modal.drawer .basket{padding:0 16px 12px}
+#modal.drawer .cart-foot{padding:12px 16px max(13px,env(safe-area-inset-bottom))}
+#modal.drawer .cart-item{grid-template-columns:68px minmax(0,1fr);gap:10px}
+#modal.drawer .cart-thumb .visual{height:89px}
+#modal.drawer .cart-protect{padding:10px 8px;grid-template-columns:40px minmax(0,1fr) auto;gap:8px}
+#modal.drawer .protection-mark{width:40px;height:40px}
+#modal.drawer .protection-mark svg{width:34px;height:34px}
+#modal.drawer .cart-total strong:last-child{font-size:24px}
+}
+@media(max-height:690px){#modal.drawer[open]{overflow-y:auto}#modal.drawer .basket{overflow:visible;flex:1 0 auto}#modal.drawer .cart-foot{position:relative}}
+@media(prefers-reduced-motion:reduce){#modal.drawer[open]{animation:none!important}#modal.drawer .cart-switch:before{transition:none}}
+
+#modal.drawer .cart-foot{color:#161719}
+#modal.drawer .cart-head{height:auto;flex-wrap:nowrap}
+#modal.drawer .cart-cta:disabled{background:#151515;color:#fff}
 </style>
 <body>
 <div class="bar">Preview · Free shipping · <span id="timer"></span></div>
@@ -365,25 +455,49 @@ function adjust(i,d){
  if(!cart.length)protect=false
  save();openCart()
 }
+const cartIcons={
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 10v6m4-6v6"/>',
+ truck:'<path d="M2 5h13v12H2zM15 9h4l3 4v4h-7M6 17v1m12-1v1"/><circle cx="6" cy="18" r="2.3" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="2.3" fill="currentColor" stroke="none"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+ bag:'<path d="M4 8h16l1 13H3zM8 8V6a4 4 0 0 1 8 0v2"/>'
+}
+const cartIcon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cartIcons[name]}</svg>`
+const cartShield=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 4C18 9 11 11 7 12v10c0 9 6 17 16 22 10-5 16-13 16-22V12c-6-1-12-4-16-8Z" fill="#bda16b" opacity=".5" transform="translate(1 1)"/><path d="M23 4C18 9 11 11 7 12v10c0 9 6 17 16 22 10-5 16-13 16-22V12c-6-1-12-4-16-8Z" fill="#fff8e5" stroke="#624517" stroke-width="2.3"/><path d="M23 9c-4 4-9 6-12 7v6c0 7 5 13 12 17 7-4 12-10 12-17v-6c-4-1-8-3-12-7Z" fill="#edd29a"/><path d="m15 23 5 5 10-11" fill="none" stroke="#6a4b17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 29l6-3 8 4v10l-8 4-8-4V30z" fill="#8c672b" stroke="#fff4db" stroke-width="1.3"/><path d="m28 30 8 4 8-4m-8 4v10m-4-16 8 4" fill="none" stroke="#fff4db" stroke-width="1.2"/></svg>`
+function cartPayments(){
+ const mark=(name,art)=>`<span class="cart-payment" title="${name}" role="img" aria-label="${name}"><svg viewBox="0 0 38 22" aria-hidden="true">${art}</svg></span>`
+ return `<div class="cart-payments" aria-label="Payment brand illustrations">${[
+ mark('Apple Pay','<path d="M8 6c.1-1.2.9-2.2 2.1-2.8.1 1.3-.7 2.4-1.8 2.8Zm3.6 2.3c-.5-.8-1.3-1.3-2.2-1.3-1 0-1.4.5-2 .5S6.2 7 5.3 7c-1.7 0-2.8 1.4-2.8 3.5s1.7 5.2 3 5.2c.8 0 1.1-.4 1.9-.4s1.1.4 1.9.4c1 0 2-1.4 2.6-2.8-1.8-.9-1.9-3.3-.3-4.6Z"/><text x="13" y="14.7" fill="#151515" font-size="9.3" font-family="Arial" font-weight="600">Pay</text>'),
+ mark('Google Pay','<path d="M7 6a5 5 0 0 1 4 1.8L9.2 9.5A2.8 2.8 0 0 0 4.7 10" fill="none" stroke="#4285f4" stroke-width="2"/><path d="M4.8 9.6a3 3 0 0 0 .1 3.1" fill="none" stroke="#fbbc05" stroke-width="2"/><path d="M4.9 12.6A3 3 0 0 0 9.4 14" fill="none" stroke="#34a853" stroke-width="2"/><path d="M9.1 14c1.2-.5 2-1.7 2-3.1H7.5" fill="none" stroke="#4285f4" stroke-width="2"/><text x="14" y="14.6" fill="#555" font-size="9.3" font-family="Arial" font-weight="600">Pay</text>'),
+ mark('Mastercard','<rect width="38" height="22" rx="2" fill="#151515"/><circle cx="14.3" cy="11" r="7" fill="#eb001b"/><circle cx="23.7" cy="11" r="7" fill="#f79e1b"/><path d="M19 5.85a7 7 0 0 1 0 10.3 7 7 0 0 1 0-10.3" fill="#ff5f00"/>'),
+ mark('Visa','<rect width="38" height="22" rx="2" fill="#163b9b"/><text x="19" y="14.9" fill="#fff" text-anchor="middle" font-size="13" font-style="italic" font-weight="bold" font-family="Arial">VISA</text>'),
+ mark('American Express','<rect width="38" height="22" rx="2" fill="#1976ae"/><g font-family="Arial" font-weight="bold" fill="white" text-anchor="middle"><text x="19" y="10" font-size="8.7">AM</text><text x="19" y="18" font-size="8.7">EX</text></g>'),
+ mark('Discover','<path d="M0 22h38V12Q23 21 0 22Z" fill="#f58220"/><text x="19" y="12.2" fill="#292929" text-anchor="middle" font-size="6.9" font-weight="bold" font-family="Arial">DISCOVER</text>'),
+ mark('Diners Club','<path d="M15 5h9a6 6 0 0 1 0 12h-9" fill="#267aa7"/><circle cx="15" cy="11" r="6.2" fill="white" stroke="#267aa7"/><path d="M14 7v8a4.1 4.1 0 0 1 0-8Zm2 0a4.1 4.1 0 0 1 0 8Z" fill="#267aa7"/>')
+ ].join('')}</div>`
+}
 function openCart(added=false){
  let total=0,discount=0,recurring=0
  const rows=cart.map((l,i)=>{
  const p=bySlug(l.slug),value=price(p)*l.q,off=l.sub?Math.round(value*.2):0
  total+=value;discount+=off;if(l.sub)recurring+=value-off
- return `<div class="line">${visual(p)}<div><div class="spread"><b>${p.name}</b><b>${money(value-off)}</b></div><span class="muted">${l.sub?'Monthly · 20% saved':'One time'}</span>
- <div class="spread"><div class="row qty"><button ${l.q===1?'disabled':''} aria-label="Decrease ${p.name}" onclick="adjust(${i},-1)">−</button>${l.q}<button aria-label="Increase ${p.name}" onclick="adjust(${i},1)">+</button></div><button onclick="adjust(${i},0)">Remove</button></div></div></div>`
+ return `<article class="cart-item"><a href="${link(p)}" class="cart-thumb" aria-label="View ${p.name}" onclick="modal.close()">${visual(p)}</a><div>
+ <div class="cart-item-top"><div><a class="cart-name" href="${link(p)}" onclick="modal.close()">${p.name}</a><div class="cart-plan">${l.sub?'Monthly subscription':'One-time purchase'}</div>${off?`<span class="cart-saved">Save ${money(off)}</span>`:''}</div><div class="cart-line-price">${off?`<del>${money(value)}</del>`:''}${money(value-off)}</div></div>
+ <div class="cart-controls"><div class="cart-stepper"><button ${l.q===1?'disabled':''} aria-label="Decrease ${p.name} quantity" onclick="adjust(${i},-1)">−</button><span>${l.q}</span><button aria-label="Increase ${p.name} quantity" onclick="adjust(${i},1)">+</button></div><button class="cart-trash" aria-label="Remove ${p.name}" onclick="adjust(${i},0)">${cartIcon('trash')}</button></div></div></article>`
  }).join('')
  modal.className='drawer'
- const y=$('basket')?.scrollTop||0
- modal.innerHTML=`<div class="spread"><h2 id="title">Your cart (${cart.reduce((s,l)=>s+l.q,0)})</h2><button aria-label="Close cart" style="font-size:28px" onclick="modal.close()">×</button></div>
- <div class="basket" id="basket">${rows?`<b class="bronze">${added?'✓ Added to cart · ':''}Free shipping included</b>${rows}`:'<h3>Your cart is empty</h3><p>Browse all 19 products in the catalog.</p><a class="btn" href="#catalog" onclick="modal.close()">Explore products →</a>'}</div>
- ${!rows?'':`<div class="foot"><label class="check"><input type="checkbox" ${protect?'checked':''} onchange="protect=this.checked;openCart()">Shipping protection · $4.95 one time</label>
- <details><summary>Promo code</summary><input disabled placeholder="Unavailable in preview"></details>
- <div class="spread">Subtotal<b>${money(total)}</b></div><div class="spread">Subscription discount<b>−${money(discount)}</b></div>
- <div class="spread">Shipping<b>Free</b></div>${protect?'<div class="spread">Protection<b>$4.95</b></div>':''}
- <div class="spread line" style="display:flex"><h3>Total today</h3><h3>${money(total-discount+(protect?495:0))}</h3></div>
- ${recurring?`<span class="muted">Then ${money(recurring)} per month until canceled</span>`:''}
- <button class="btn gold" onclick="modal.close()">Continue shopping →</button><center class="muted">Store preview · Checkout disconnected</center></div>`}`
+ const y=$('basket')?.scrollTop||0,code=$('cart-code')?.value||'',count=cart.reduce((n,l)=>n+l.q,0)
+ modal.innerHTML=`<header class="cart-head"><h2 id="title">Your cart <span class="cart-count">${count}</span></h2><button class="cart-close" aria-label="Close cart" onclick="modal.close()">${cartIcon('close')}</button></header>
+ ${rows?`<div class="cart-strip" role="status">${cartIcon(added?'check':'truck')}${added?'Added to your cart · Free shipping':'Free shipping on every order'}</div>`:''}
+ <div class="basket" id="basket">${rows?`${rows}<div class="cart-shipping"><div class="cart-ship-icon">${cartIcon('truck')}</div><div><strong>FREE Shipping</strong><small>Included with your order</small></div><span class="cart-free">FREE</span></div>`:`<div class="cart-empty">${cartIcon('bag')}<h3>Your cart is empty</h3><p>Explore the collection and add a product to your cart.</p><a class="btn gold" href="#catalog" onclick="modal.close()">Browse products →</a></div>`}</div>
+ ${!rows?'':`<footer class="cart-foot"><label class="cart-protect"><span class="protection-mark">${cartShield}</span><span><span class="cart-protect-title">Shipping Protection <b>$4.95</b></span><p>Protect your order from loss, damage or theft in transit.</p></span><input class="cart-switch" type="checkbox" role="switch" aria-label="Add shipping protection for $4.95" ${protect?'checked':''} onchange="protect=this.checked;openCart()"></label>
+ <div class="cart-promo"><input id="cart-code" type="text" placeholder="Discount or promo code" aria-label="Discount or promo code" autocomplete="off"><button disabled>Apply</button></div>
+ <div class="cart-summary"><div class="spread"><span>Subtotal</span><b>${money(total)}</b></div>${discount?`<div class="spread discount"><span>Savings</span><b>−${money(discount)}</b></div>`:''}<div class="spread"><span>Shipping</span><b style="color:#206641">FREE</b></div>${protect?'<div class="spread"><span>Shipping protection</span><b>$4.95</b></div>':''}</div>
+ <div class="cart-total"><strong>Total</strong><strong>${money(total-discount+(protect?495:0))}<small>USD</small></strong></div>${recurring?`<p class="cart-recurring">Then ${money(recurring)} per month until canceled</p>`:''}
+ <button class="cart-cta" disabled aria-label="Checkout">${cartIcon('lock')} CHECKOUT <span aria-hidden="true">→</span></button>
+ <button class="cart-return" onclick="modal.close()">Continue shopping</button>${cartPayments()}</footer>`}`
+ if($('cart-code'))$('cart-code').value=code
  if(!modal.open)modal.showModal()
  $('basket').scrollTop=added?0:y
 }
