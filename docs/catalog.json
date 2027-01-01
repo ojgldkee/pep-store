@@ -1,0 +1,135 @@
+[
+  {
+    "name": "GLP-3 RT",
+    "slug": "glp-3-rt",
+    "price": 98,
+    "image": "media/vial-pine.jpg",
+    "blurb": "Catalog name GLP-3 RT. If you searched RETA, this is the lot. Lyophilized, released only after the ten-test panel."
+  },
+  {
+    "name": "GLP-2 TZ",
+    "slug": "glp-2-tz",
+    "price": 78,
+    "image": "media/vial-teal.jpg",
+    "blurb": "GLP-2 TZ research compound. Lyophilized. Held until identity, purity, and the rest of the panel clear."
+  },
+  {
+    "name": "GLP-1 SG",
+    "slug": "glp-1-sg",
+    "price": 64,
+    "image": "media/vial-cobalt.jpg",
+    "blurb": "GLP-1 SG research compound. Same ten-test release as the rest of the bench."
+  },
+  {
+    "name": "GHK-Cu",
+    "slug": "ghk-cu",
+    "price": 36,
+    "image": "media/vial-copper.jpg",
+    "blurb": "GHK-Cu research compound. Copper-bound peptide, lyophilized, certificate on the lot."
+  },
+  {
+    "name": "BPC-157",
+    "slug": "bpc-157",
+    "price": 52,
+    "image": "media/vial-navy.jpg",
+    "blurb": "BPC-157 research compound. Lyophilized solid with a full panel before release."
+  },
+  {
+    "name": "TB-500",
+    "slug": "tb-500",
+    "price": 64,
+    "image": "media/vial-cream.jpg",
+    "blurb": "TB-500 research compound. Identity confirmed by LC-MS. Purity on the certificate."
+  },
+  {
+    "name": "NAD+",
+    "slug": "nad",
+    "price": 69,
+    "image": "media/vial-silver.jpg",
+    "blurb": "NAD+ research compound. Lyophilized. Net content checked against the label claim."
+  },
+  {
+    "name": "GLOW",
+    "slug": "glow",
+    "price": 72,
+    "image": "media/vial-plum.jpg",
+    "blurb": "Research blend built around GHK-Cu, BPC-157, and TB-500. One vial, one certificate."
+  },
+  {
+    "name": "Tesamorelin",
+    "slug": "tesamorelin",
+    "price": 76,
+    "image": "media/vial-teal.jpg",
+    "blurb": "Tesamorelin research compound. Lyophilized. Ten checks, then it ships."
+  },
+  {
+    "name": "Ipamorelin",
+    "slug": "ipamorelin",
+    "price": 32,
+    "image": "media/vial-navy.jpg",
+    "blurb": "Ipamorelin research compound. Small vial, full certificate."
+  },
+  {
+    "name": "CJC-1295",
+    "slug": "cjc-1295",
+    "price": 56,
+    "image": "media/vial-cobalt.jpg",
+    "blurb": "CJC-1295 without DAC. Research compound, lyophilized, panel on file."
+  },
+  {
+    "name": "MOTS-c",
+    "slug": "mots-c",
+    "price": 44,
+    "image": "media/vial-silver.jpg",
+    "blurb": "MOTS-c research compound. Lyophilized. Heavy metals and solvents on the report."
+  },
+  {
+    "name": "KPV",
+    "slug": "kpv",
+    "price": 52,
+    "image": "media/vial-copper.jpg",
+    "blurb": "KPV research compound. Lyophilized tripeptide. Certificate before it leaves Austin."
+  },
+  {
+    "name": "Semax",
+    "slug": "semax",
+    "price": 38,
+    "image": "media/vial-plum.jpg",
+    "blurb": "Semax research compound. Lyophilized. Identity by LC-MS."
+  },
+  {
+    "name": "Selank",
+    "slug": "selank",
+    "price": 36,
+    "image": "media/vial-cream.jpg",
+    "blurb": "Selank research compound. Lyophilized. Same release rule as every other lot."
+  },
+  {
+    "name": "Epithalon",
+    "slug": "epithalon",
+    "price": 34,
+    "image": "media/vial-pine.jpg",
+    "blurb": "Epithalon research compound. Lyophilized tetrapeptide with the full panel."
+  },
+  {
+    "name": "AOD-9604",
+    "slug": "aod-9604",
+    "price": 40,
+    "image": "media/vial-teal.jpg",
+    "blurb": "AOD-9604 research fragment. Lyophilized. Purity, net content, and identity on the lot."
+  },
+  {
+    "name": "AX-Repair",
+    "slug": "ax-repair",
+    "price": 68,
+    "image": "media/vial-navy.jpg",
+    "blurb": "Research blend of BPC-157 and TB-500. One lyophilized vial, one certificate."
+  },
+  {
+    "name": "Reconstitution Solution",
+    "slug": "recon",
+    "price": 14.95,
+    "image": "media/vial-silver.jpg",
+    "blurb": "10 mL research solution for dissolving lyophilized material in the lab. Not a peptide. Sterility, pH, and endotoxin are on the lot record."
+  }
+]

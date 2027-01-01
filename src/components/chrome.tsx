@@ -84,6 +84,9 @@ function Header() {
           <Link to="/contact" className="hover:text-pine">
             Contact
           </Link>
+          <Link to="/connect" className="hover:text-pine">
+            WooCommerce
+          </Link>
         </nav>
         {searchReady ? (
           <form
@@ -179,6 +182,9 @@ function Header() {
           <Link to="/contact" className="h-11 py-2 text-lg" onClick={() => setMenu(false)}>
             Contact
           </Link>
+          <Link to="/connect" className="h-11 py-2 text-lg" onClick={() => setMenu(false)}>
+            WooCommerce
+          </Link>
         </nav>
       ) : null}
     </header>
@@ -231,6 +237,11 @@ function Footer() {
             <li>
               <Link to="/contact" className="hover:text-paper">
                 Contact
+              </Link>
+            </li>
+            <li>
+              <Link to="/connect" className="hover:text-paper">
+                WooCommerce
               </Link>
             </li>
             <li>
